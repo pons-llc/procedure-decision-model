@@ -214,6 +214,13 @@ Ollama を使う手順は、先に「ローカルLLM(Ollama)」の節の起動�
 - `docs/log/YYYY-MM-DD.md` に検証ログを書く。雛形は `docs/log/TEMPLATE.md`。何をなぜ変えたか、次に何をするかを残す。
 - 結果ファイル(`eval/results/`)は上書きしてよい。前の結果は git の履歴で比べる。
 
+## 公開リポジトリの更新
+
+- 公開先は https://github.com/pons-llc/procedure-decision-model(MIT)。手元の `main` とは履歴がつながっていない(手元の履歴には公開しない動画などが残っている)。
+- **`main` をそのまま push しない。**更新は `scripts/publish.sh "更新の内容"` で行う。`main` のコミット済みの状態を `public` ブランチに1コミットとして積み、`public` だけを `origin/main` に push する。
+- スクリプトは、公開しないファイル(`.env`、`docs/demo/`、`data/descriptions.json` など)やキーらしき文字列があれば止まる。差分を見せて確認してから push する。`--dry-run` で確認だけできる。
+- 公開は外向きの操作なので、Claude Code から実行する前にユーザーの了承をとる。
+
 ## 方針
 
 - 検証データはダミーにする。ローカルとクラウドの比較では、どのデータを外部に送信したかを記録する。
