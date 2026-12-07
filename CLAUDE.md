@@ -28,7 +28,7 @@ git で管理している(記録の方針は「検証の記録」の節)。Pytho
   - `nimble:9b-q4_K_M`(ローカルの判定特化モデル、5.6GB)
   - `gemma4:12b-it-qat`(ローカルの生成型LLM、7.2GB。比較する場合)
 - Gemini API キー(Google AI Studio)。環境変数 `GEMINI_API_KEY` で渡す(README の「API キーの扱い」)。互換のためルートの `.env` も読むが、推奨しない(読んだときは警告を出す)。`.env` は git 管理外。
-  - **無料枠では入力が Google の製品改善に使われる。実在の住民データは送らない。**テストの相談文はすべて架空のもの。
+  - **無料枠では入力が Google の製品改善に使われる。実在の住民データは送らない**。テストの相談文はすべて架空のもの。
 - デモの録画だけに使うもの:Node.js、Playwright(`playwright-core` と Chromium)、ffmpeg、Swift(MP4 の書き出し)。パスは環境変数 `PLAYWRIGHT_CORE` / `FFMPEG` で指定する。
 
 ### データの準備
@@ -217,7 +217,7 @@ Ollama を使う手順は、先に「ローカルLLM(Ollama)」の節の起動�
 ## 公開リポジトリの更新
 
 - 公開先は https://github.com/pons-llc/procedure-decision-model(MIT)。手元の `main` とは履歴がつながっていない(手元の履歴には公開しない動画などが残っている)。
-- **`main` をそのまま push しない。**更新は `scripts/publish.sh "更新の内容"` で行う。`main` のコミット済みの状態を `public` ブランチに1コミットとして積み、`public` だけを `origin/main` に push する。
+- **`main` をそのまま push しない**。更新は `scripts/publish.sh "更新の内容"` で行う。`main` のコミット済みの状態を `public` ブランチに1コミットとして積み、`public` だけを `origin/main` に push する。
 - スクリプトは、公開しないファイル(`.env`、`docs/demo/`、`data/descriptions.json` など)やキーらしき文字列があれば止まる。差分を見せて確認してから push する。`--dry-run` で確認だけできる。
 - 公開は外向きの操作なので、Claude Code から実行する前にユーザーの了承をとる。
 
