@@ -1,0 +1,1569 @@
+{
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/futangendogaku.html": {
+  "id": "997e97f8ca42",
+  "fetched_at": "2026-12-07T01:58:03+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/futangendogaku.html",
+  "chars": 939,
+  "title": "負担限度額認定証の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/juutakukaisyuuhijury.html": {
+  "id": "9d676fc37d86",
+  "fetched_at": "2026-12-07T01:58:05+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/juutakukaisyuuhijury.html",
+  "chars": 1582,
+  "title": "介護保険住宅改修費支給（受領委任払い）"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/kaigo_souhusaki.html": {
+  "id": "1be2e45f7de0",
+  "fetched_at": "2026-12-07T01:58:07+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/kaigo_souhusaki.html",
+  "chars": 2288,
+  "title": "介護保険　送付先設定（解除）申請書"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/kaigoyoboutodokedesy.html": {
+  "id": "c8306cb0f124",
+  "fetched_at": "2026-12-07T01:58:09+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/kaigoyoboutodokedesy.html",
+  "chars": 1237,
+  "title": "介護予防サービス計画作成・介護予防ケアマネジメント依頼（変更・終了）届出書"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/konnansha.html": {
+  "id": "a2461548cb57",
+  "fetched_at": "2026-12-07T01:58:11+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/konnansha.html",
+  "chars": 754,
+  "title": "生計困難者等に対する利用者負担額軽減対象確認証の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/nintei-shinsei.html": {
+  "id": "193e7d8f4cb3",
+  "fetched_at": "2026-12-07T02:05:59+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/nintei-shinsei.html",
+  "chars": 890,
+  "title": "要介護認定・要支援認定申請書"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/plan-shoukibo.html": {
+  "id": "6e9c4f00fe67",
+  "fetched_at": "2026-12-07T01:58:16+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/plan-shoukibo.html",
+  "chars": 943,
+  "title": "居宅サービス計画作成依頼（変更）届出書（小規模多機能・看護小規模多機能用）"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/plan-todokede.html": {
+  "id": "17db7762e7a8",
+  "fetched_at": "2026-12-07T01:58:18+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/plan-todokede.html",
+  "chars": 1003,
+  "title": "居宅サービス計画作成依頼（変更）届出書"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/plan-torisage.html": {
+  "id": "8e65c7f2a34a",
+  "fetched_at": "2026-12-07T01:58:20+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/plan-torisage.html",
+  "chars": 588,
+  "title": "居宅サービス計画作成依頼取下届"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/saikoufu.html": {
+  "id": "a1cf8def2586",
+  "fetched_at": "2026-12-07T01:58:23+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/saikoufu.html",
+  "chars": 1149,
+  "title": "介護保険被保険者証・負担割合証再交付申請書"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/shinsei.html": {
+  "id": "971fd588dd37",
+  "fetched_at": "2026-12-07T01:58:25+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/shinsei.html",
+  "chars": 918,
+  "title": "介護保険　住所地特例に係る届出書（被保険者向け）"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/shiryoteikyo.html": {
+  "id": "acd0fb9396f5",
+  "fetched_at": "2026-12-07T01:58:27+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/shiryoteikyo.html",
+  "chars": 2836,
+  "title": "ケアプラン作成のための要介護・要支援認定関係資料の提供について"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/yougukounyuuhi.html": {
+  "id": "b52c436e8340",
+  "fetched_at": "2026-12-07T01:58:29+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kaigohoken/service/yougukounyuuhi.html",
+  "chars": 1914,
+  "title": "福祉用具購入費支給申請（償還払い）"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/koreisha/keiroukannsinnseisyo.html": {
+  "id": "678382c5d824",
+  "fetched_at": "2026-12-07T01:58:32+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/koreisha/keiroukannsinnseisyo.html",
+  "chars": 1058,
+  "title": "敬老館の利用に係る申請書ダウンロード"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/koseki/eibunshoumei.html": {
+  "id": "8b4b58bd8a40",
+  "fetched_at": "2026-12-07T02:06:02+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/dl/kuseisanka/tourokutoukeityousa.html": {
+  "id": "17755b13813e",
+  "fetched_at": "2026-12-07T01:58:38+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/kuseisanka/tourokutoukeityousa.html",
+  "chars": 752,
+  "title": "練馬区登録統計調査員届出"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/machi/jigyo/hakkutsutodoke.html": {
+  "id": "e459d5da4949",
+  "fetched_at": "2026-12-07T01:58:40+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/machi/jigyo/hakkutsutodoke.html",
+  "chars": 430,
+  "title": "埋蔵文化財発掘の届出"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinsei.html": {
+  "id": "3f519b803055",
+  "fetched_at": "2026-12-07T01:58:42+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinsei.html",
+  "chars": 633,
+  "title": "療養費の支給申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseiisouhi.html": {
+  "id": "5eee8ef08fbc",
+  "fetched_at": "2026-12-07T01:58:44+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseiisouhi.html",
+  "chars": 751,
+  "title": "【後期高齢者医療】移送費の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseininteisyo.html": {
+  "id": "a2602b5880bd",
+  "fetched_at": "2026-12-07T02:06:04+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseiryouyouhi.html": {
+  "id": "d0add788b4a0",
+  "fetched_at": "2026-12-07T01:58:49+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseiryouyouhi.html",
+  "chars": 1229,
+  "title": "【後期高齢者医療】療養費の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseisousaihi.html": {
+  "id": "2d8c00602186",
+  "fetched_at": "2026-12-07T01:58:53+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseisousaihi.html",
+  "chars": 759,
+  "title": "【後期高齢者医療】葬祭費の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseisyokuji.html": {
+  "id": "f60f18c07864",
+  "fetched_at": "2026-12-07T01:58:55+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseisyokuji.html",
+  "chars": 725,
+  "title": "【後期高齢者医療】食事差額の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseisyougainintei.html": {
+  "id": "6693efe0bd06",
+  "fetched_at": "2026-12-07T01:58:58+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseisyougainintei.html",
+  "chars": 519,
+  "title": "【後期高齢者医療】障害認定の申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseitokutei.html": {
+  "id": "e8144b9befd4",
+  "fetched_at": "2026-12-07T01:59:00+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/nenkinhoken/shinseitokutei.html",
+  "chars": 633,
+  "title": "【後期高齢者医療】特定疾病の認定申請"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shogai/kusyou2.html": {
+  "id": "09d97c644565",
+  "fetched_at": "2026-12-07T01:59:02+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shogai/kusyou2.html",
+  "chars": 1280,
+  "title": "心身障害者福祉手当の各種届出書類について"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shogai/nennryouhi2.html": {
+  "id": "70e299b818e9",
+  "fetched_at": "2026-12-07T01:59:05+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shogai/nennryouhi2.html",
+  "chars": 1152,
+  "title": "心身障害者自動車燃料費（ガソリン代）助成の各種届出書類について"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shogai/omutu2.html": {
+  "id": "09e2cdb3888c",
+  "fetched_at": "2026-12-07T01:59:08+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shogai/omutu2.html",
+  "chars": 806,
+  "title": "心身障害者（児）紙おむつの各種届出書類について"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shogai/taxi2.html": {
+  "id": "ec1b7056cb35",
+  "fetched_at": "2026-12-07T01:59:10+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shogai/taxi2.html",
+  "chars": 532,
+  "title": "心身障害者福祉タクシーの各種届出書類について"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/byogoji.html": {
+  "id": "96821767796c",
+  "fetched_at": "2026-12-07T01:59:12+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shussan/byogoji.html",
+  "chars": 1519,
+  "title": "病児・病後児保育"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/gakudo/050206.html": {
+  "id": "5657f1954878",
+  "fetched_at": "2026-12-07T01:59:15+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shussan/gakudo/050206.html",
+  "chars": 540,
+  "title": "令和8年度学童クラブ保育料免除申請書"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/gakudo/nyuukaisinsei.html": {
+  "id": "b3692a1135c2",
+  "fetched_at": "2026-12-07T02:06:06+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/hoikuen.html": {
+  "id": "ce258822326b",
+  "fetched_at": "2026-12-07T01:59:19+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shussan/hoikuen.html",
+  "chars": 2323,
+  "title": "保育園等申込書および各種書類ダウンロード"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/hoikuen.html#cms7E206": {
+  "id": "4a368c8396d2",
+  "fetched_at": "2026-12-07T01:59:22+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shussan/hoikuen.html#cms7E206",
+  "chars": 2323,
+  "title": "保育園等申込書および各種書類ダウンロード"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/jidokanshinsei.html": {
+  "id": "35f04b19e366",
+  "fetched_at": "2026-12-07T01:59:24+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shussan/jidokanshinsei.html",
+  "chars": 312,
+  "title": "児童館の申請書類"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/shussan/ninkagaijosei.html": {
+  "id": "d257ee39c041",
+  "fetched_at": "2026-12-07T01:59:26+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/dl/shussan/ninkagaijosei.html",
+  "chars": 1448,
+  "title": "認可外保育施設（認証保育所・企業主導型保育施設含む）の保育料への各種助成（償還払い）申請書等"
+ },
+ "https://www.city.nerima.tokyo.jp/dl/zei/zei_mosikomi.html": {
+  "id": "28e4fc1653e1",
+  "fetched_at": "2026-12-07T02:06:08+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/chiikifukushi/kenriyougo/seinennkoukenn.html": {
+  "id": "cc9c4bf40a13",
+  "fetched_at": "2026-12-07T01:59:31+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/chiikifukushi/kenriyougo/seinennkoukenn.html",
+  "chars": 639,
+  "title": "成年後見人等の送付先設定のご案内"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/chiikifukushi/kujochosei/index.html": {
+  "id": "c58b540c32e6",
+  "fetched_at": "2026-12-07T01:59:33+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/chiikifukushi/kujochosei/index.html",
+  "chars": 2499,
+  "title": "保健福祉サービス苦情調整委員制度"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/chiikifukushi/saigaiji.html": {
+  "id": "a572370e77f1",
+  "fetched_at": "2026-12-07T01:59:35+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/chiikifukushi/saigaiji.html",
+  "chars": 2465,
+  "title": "避難行動要支援者名簿制度のご案内"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/iryo/iryojosei/hitorioya.html": {
+  "id": "966e41295636",
+  "fetched_at": "2026-12-07T01:59:37+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/iryo/iryojosei/hitorioya.html",
+  "chars": 7269,
+  "title": "ひとり親家庭等医療費助成（マル親医療証）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/iryo/nanbyo/shoni_kyufu.html": {
+  "id": "cb84d27c2e5c",
+  "fetched_at": "2026-12-07T01:59:40+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/iryo/nanbyo/shoni_kyufu.html",
+  "chars": 441,
+  "title": "小児慢性特定疾病児童の日常生活用具給付"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/hokenryo/gengaku.html": {
+  "id": "5427285d53fa",
+  "fetched_at": "2026-12-07T01:59:42+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/hokenryo/gengaku.html",
+  "chars": 1148,
+  "title": "介護保険料の減額・減免"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/joseiseido/kaigohukushishi2022.html": {
+  "id": "b77963f8ba0c",
+  "fetched_at": "2026-12-07T02:06:11+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/joseiseido/kaigohukushishi2022.html",
+  "chars": 5341,
+  "title": "【令和8年度】介護福祉士資格取得支援助成"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/joseiseido/syoninsya2022.html": {
+  "id": "9248c0e6c6ad",
+  "fetched_at": "2026-12-07T02:06:13+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/joseiseido/syoninsya2022.html",
+  "chars": 4565,
+  "title": "【令和8年度】介護職員初任者研修受講料助成"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/joseiseido/zitsumusya2022.html": {
+  "id": "5615e93fd3c5",
+  "fetched_at": "2026-12-07T01:59:50+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/joseiseido/zitsumusya2022.html",
+  "chars": 4470,
+  "title": "【令和8年度】介護職員実務者研修受講料助成"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/kaigohoken/oshirase/daisansyakoui.html": {
+  "id": "e092cf55bac4",
+  "fetched_at": "2026-12-07T02:06:15+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/hitori/nyuyokusho.html": {
+  "id": "6c79b7208ab2",
+  "fetched_at": "2026-12-07T01:59:54+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/hitori/nyuyokusho.html",
+  "chars": 675,
+  "title": "ひとりぐらし高齢者入浴証"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/hitori/zaitakuseikatusien.html": {
+  "id": "6a9578eb6b09",
+  "fetched_at": "2026-12-07T01:59:57+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/hitori/zaitakuseikatusien.html",
+  "chars": 2339,
+  "title": "高齢者在宅生活あんしん事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/ikigai/ikiikihp.html": {
+  "id": "5352b09deb92",
+  "fetched_at": "2026-12-07T01:59:59+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/ikigai/ikiikihp.html",
+  "chars": 3083,
+  "title": "令和8年度高齢者いきいき健康事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/jutaku/setsubi_kaishu.html": {
+  "id": "4d36c595f3e3",
+  "fetched_at": "2026-12-07T02:00:01+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/jutaku/setsubi_kaishu.html",
+  "chars": 1309,
+  "title": "自立支援住宅改修給付　設備改修"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/kenko/kenkochojuhatsuratsu/ikigai.html": {
+  "id": "703c7ffa4690",
+  "fetched_at": "2026-12-07T02:00:04+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/kenko/kenkochojuhatsuratsu/ikigai.html",
+  "chars": 720,
+  "title": "いきがいデイサービス事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/kenko/kenkochojuhatsuratsu/tiikiriha.html": {
+  "id": "998a28a4ea33",
+  "fetched_at": "2026-12-07T02:00:06+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/kenko/kenkochojuhatsuratsu/tiikiriha.html",
+  "chars": 970,
+  "title": "地域リハビリテーション（自主活動支援）事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/20210419134246065.html": {
+  "id": "60de336e4946",
+  "fetched_at": "2026-12-07T02:00:08+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/20210419134246065.html",
+  "chars": 3101,
+  "title": "高齢者聞こえのコミュニケーション支援事業（補聴器購入費用助成）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/futon.html": {
+  "id": "876ae4571ac9",
+  "fetched_at": "2026-12-07T02:00:10+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/futon.html",
+  "chars": 1431,
+  "title": "高齢者寝具乾燥・クリーニング事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/irokin.html": {
+  "id": "68acb7483463",
+  "fetched_at": "2026-12-07T02:06:17+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/jiritsushienyogu.html": {
+  "id": "059931f394e2",
+  "fetched_at": "2026-12-07T02:00:15+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/jiritsushienyogu.html",
+  "chars": 1081,
+  "title": "自立支援用具の給付"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/kamiomutsu.html": {
+  "id": "c372c845cc47",
+  "fetched_at": "2026-12-07T02:00:17+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/kamiomutsu.html",
+  "chars": 1833,
+  "title": "高齢者等の紙おむつなどの支給"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/shingu_cleaning.html": {
+  "id": "32378c7ba80f",
+  "fetched_at": "2026-12-07T02:06:20+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/shucchochohatsu.html": {
+  "id": "f1ac5125794c",
+  "fetched_at": "2026-12-07T02:00:22+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/shucchochohatsu.html",
+  "chars": 836,
+  "title": "高齢者の出張調髪サービス"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/wheelchair_bed.html": {
+  "id": "f611793a4b42",
+  "fetched_at": "2026-12-07T02:00:24+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/nichijo/wheelchair_bed.html",
+  "chars": 708,
+  "title": "車いす・介護用ベッドの貸し出し（短期）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/ninchisyo2022.html": {
+  "id": "2c435dbded56",
+  "fetched_at": "2026-12-07T02:00:26+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/ninchisyo2022.html",
+  "chars": 2223,
+  "title": "認知症支援事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/shisetsu/0000111111122.html": {
+  "id": "26d91c06b4f2",
+  "fetched_at": "2026-12-07T02:00:29+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/koreisha/shisetsu/0000111111122.html",
+  "chars": 2061,
+  "title": "はつらつセンター"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/genmen/expressway.html": {
+  "id": "753f980415de",
+  "fetched_at": "2026-12-07T02:06:22+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/iryo/josei.html": {
+  "id": "cc64b756a351",
+  "fetched_at": "2026-12-07T02:00:33+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/iryo/josei.html",
+  "chars": 2343,
+  "title": "心身障害者医療費助成（マル障）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/manabi/syokubataiken.html": {
+  "id": "ebea2faa664b",
+  "fetched_at": "2026-12-07T02:00:35+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/manabi/syokubataiken.html",
+  "chars": 1466,
+  "title": "チャレンジオフィス職場体験実習"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/kaigo/zyuusyouresupaito.html": {
+  "id": "1cbe6569b537",
+  "fetched_at": "2026-12-07T02:00:37+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/kaigo/zyuusyouresupaito.html",
+  "chars": 2539,
+  "title": "練馬区重症心身障害児（者）等在宅レスパイトおよび当該家族の就労等支援事業"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/seikatsushien/hochoukikounyuuhi.html": {
+  "id": "65fe7ac99551",
+  "fetched_at": "2026-12-07T02:00:40+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/seikatsushien/hochoukikounyuuhi.html",
+  "chars": 700,
+  "title": "補聴器購入費の助成（中等度難聴児発達支援事業）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/seikatsushien/homon_nyuyoku.html": {
+  "id": "cef137eabd1e",
+  "fetched_at": "2026-12-07T02:00:42+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/seikatsushien/homon_nyuyoku.html",
+  "chars": 196,
+  "title": "訪問入浴サービス"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/seikatsushien/nichijoseikatsuyogu.html": {
+  "id": "82056f71c457",
+  "fetched_at": "2026-12-07T02:00:44+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/nichijo/seikatsushien/nichijoseikatsuyogu.html",
+  "chars": 805,
+  "title": "日常生活用具の給付"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/shisetsu/kodomohattatu/itiziazukari-nanairo.html": {
+  "id": "2b682b7a4929",
+  "fetched_at": "2026-12-07T02:00:46+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/shisetsu/kodomohattatu/itiziazukari-nanairo.html",
+  "chars": 3415,
+  "title": "障害児一時預かり事業　なないろ"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/shogaoshortstay1.html": {
+  "id": "d969766c25ef",
+  "fetched_at": "2026-12-07T02:00:49+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/shogaoshortstay1.html",
+  "chars": 1734,
+  "title": "短期入所（ショートステイ）等"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/teate/judoshinshin.html": {
+  "id": "05523a7219d4",
+  "fetched_at": "2026-12-07T02:00:51+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/teate/judoshinshin.html",
+  "chars": 646,
+  "title": "重度心身障害者手当（都制度）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/teate/shoreikin.html": {
+  "id": "d21e96a55616",
+  "fetched_at": "2026-12-07T02:00:53+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/teate/shoreikin.html",
+  "chars": 1539,
+  "title": "企業実習をした障害のある方に、奨励金を支給します"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/teate/tokubetsu.html": {
+  "id": "f397ee9339e8",
+  "fetched_at": "2026-12-07T02:00:55+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/teate/tokubetsu.html",
+  "chars": 1965,
+  "title": "特別障害者手当（国制度）"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/techo/ai.html": {
+  "id": "21362e623502",
+  "fetched_at": "2026-12-07T02:00:58+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/techo/ai.html",
+  "chars": 1059,
+  "title": "愛の手帳"
+ },
+ "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/techo/shinsho.html": {
+  "id": "d6e3afab5112",
+  "fetched_at": "2026-12-07T02:01:00+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/hokenfukushi/shogai/techo/shinsho.html",
+  "chars": 1230,
+  "title": "身体障害者手帳"
+ },
+ "https://www.city.nerima.tokyo.jp/kankomoyoshi/bunka/kominkan/moyooshi/20200211.html": {
+  "id": "78ee2ec6c922",
+  "fetched_at": "2026-12-07T02:01:02+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/bunka/kominkan/moyooshi/20200211.html",
+  "chars": 776,
+  "title": "練馬区武蔵大学特別履修生"
+ },
+ "https://www.city.nerima.tokyo.jp/kankomoyoshi/nerimaru.html#cmsB867D": {
+  "id": "0e0789455874",
+  "fetched_at": "2026-12-07T02:01:07+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/nerimaru.html#cmsB867D",
+  "chars": 6658,
+  "title": "練馬区公式アニメキャラクター「ねり丸」"
+ },
+ "https://www.city.nerima.tokyo.jp/kankomoyoshi/nogyo/hureai/kumin_nouen.html": {
+  "id": "02e3dc345e78",
+  "fetched_at": "2026-12-07T02:06:24+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kankomoyoshi/nogyo/hureai/kumin_nouen.html",
+  "chars": 4007,
+  "title": "練馬区立区民農園"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/gakudo/gakudo_gaiyou_2404.html": {
+  "id": "d2f0ef9985fd",
+  "fetched_at": "2026-12-07T02:01:12+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/gakudo/gakudo_gaiyou_2404.html",
+  "chars": 1590,
+  "title": "学童クラブ事業概要"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/gakudo/hoikuryou.html": {
+  "id": "3d2f25e52984",
+  "fetched_at": "2026-12-07T02:01:14+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/gakudo/hoikuryou.html",
+  "chars": 1608,
+  "title": "保育料の金額・納付方法"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/1sai-1nen.html": {
+  "id": "90eced34a45c",
+  "fetched_at": "2026-12-07T02:01:16+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/1sai-1nen.html",
+  "chars": 5976,
+  "title": "1歳児1年保育"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/hoikuen/zaien/hoikuryou/hoikuryou.html": {
+  "id": "158305ba2c57",
+  "fetched_at": "2026-12-07T02:01:19+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/hoikuen/zaien/hoikuryou/hoikuryou.html",
+  "chars": 2460,
+  "title": "認可保育園等の保育料・副食費について"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/hoikuen/zaien/hoikushikyuunintei.html": {
+  "id": "c3aeed239f09",
+  "fetched_at": "2026-12-07T02:01:21+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/hoikuen/zaien/hoikushikyuunintei.html",
+  "chars": 2921,
+  "title": "保育の必要性の認定について"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/itijiteki_hoiku/famisapohome.html": {
+  "id": "34b4cb6e659f",
+  "fetched_at": "2026-12-07T02:06:26+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/itijiteki_hoiku/famisapohome.html",
+  "chars": 1477,
+  "title": "ファミサポホーム"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/itijiteki_hoiku/nyuuyoujiazukari.html": {
+  "id": "7bba99e7042b",
+  "fetched_at": "2026-12-07T02:01:25+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/itijiteki_hoiku/nyuuyoujiazukari.html",
+  "chars": 3091,
+  "title": "乳幼児一時預かり"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/shortstay.html": {
+  "id": "aa4e215c418d",
+  "fetched_at": "2026-12-07T02:01:28+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/shortstay.html",
+  "chars": 1141,
+  "title": "子どもショートステイ（短期入所）"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/tokurei.html": {
+  "id": "932d3acd6b13",
+  "fetched_at": "2026-12-07T02:01:30+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/tokurei.html",
+  "chars": 2352,
+  "title": "短期特例保育"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/twilightstay.html": {
+  "id": "deff2b4eaeb2",
+  "fetched_at": "2026-12-07T02:01:32+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/twilightstay.html",
+  "chars": 1475,
+  "title": "子どもトワイライトステイ（夜間一時保育）"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/youhomusyou/mushoukanintei.html": {
+  "id": "52e29e26c734",
+  "fetched_at": "2026-12-07T02:01:35+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/hoiku/youhomusyou/mushoukanintei.html",
+  "chars": 5951,
+  "title": "【施設等利用給付認定】保育の必要性の認定申請・変更について"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/jidokan/nikoniko/index.html": {
+  "id": "94a63b6790a3",
+  "fetched_at": "2026-12-07T02:01:37+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/jidokan/nikoniko/index.html",
+  "chars": 1814,
+  "title": "乳幼児おやこ子育ての広場　「にこにこ」"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/nerikkoclub/nerigakudo.ht": {
+  "id": "ac92fce59b80",
+  "fetched_at": "2026-12-07T02:06:29+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/nerikkoclub/nerigakudo.html": {
+  "id": "9c2e3a66b773",
+  "fetched_at": "2026-12-07T02:06:31+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/oshirase/gennkyoutodoke.html": {
+  "id": "978a00252d34",
+  "fetched_at": "2026-12-07T02:06:33+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/sodan/kodomokateicenter/helper.html": {
+  "id": "11ae62c1c1ab",
+  "fetched_at": "2026-12-07T02:01:46+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/sodan/kodomokateicenter/helper.html",
+  "chars": 2476,
+  "title": "育児支援ヘルパー"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/sodan/kodomokateicenter/kododateouenken.html": {
+  "id": "494f5203d543",
+  "fetched_at": "2026-12-07T02:01:48+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/sodan/kodomokateicenter/kododateouenken.html",
+  "chars": 2282,
+  "title": "子育てスタート応援券"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/fuyoteate.html": {
+  "id": "ba9dc8aff6c1",
+  "fetched_at": "2026-12-07T02:11:06+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/fuyoteate.html",
+  "chars": 8000,
+  "title": "児童扶養手当",
+  "via": "curl"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/haraimodoshi.html": {
+  "id": "36a7c8997130",
+  "fetched_at": "2026-12-07T02:01:52+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/haraimodoshi.html",
+  "chars": 3918,
+  "title": "ひとり親家庭等医療費助成（マル親） の払い戻し（償還払い）申請"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/ikuseiteate.html": {
+  "id": "e2aab652f416",
+  "fetched_at": "2026-12-07T02:01:55+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/ikuseiteate.html",
+  "chars": 6362,
+  "title": "児童育成手当"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/jidouteate20120401.html": {
+  "id": "fdad8df02086",
+  "fetched_at": "2026-12-07T02:01:57+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/jidouteate20120401.html",
+  "chars": 4622,
+  "title": "児童手当"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/josei.html": {
+  "id": "668550d78e29",
+  "fetched_at": "2026-12-07T02:06:38+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/josei.html",
+  "chars": 5253,
+  "title": "子ども医療費の助成（マル乳・マル子・マル青医療証）"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/saikoufu.html": {
+  "id": "91735477426d",
+  "fetched_at": "2026-12-07T02:02:01+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/saikoufu.html",
+  "chars": 835,
+  "title": "ひとり親家庭等医療証（マル親医療証）の再交付"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/shinsei.html": {
+  "id": "263962fa5447",
+  "fetched_at": "2026-12-07T02:02:04+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/shinsei.html",
+  "chars": 4625,
+  "title": "子ども医療助成費（マル乳・マル子・マル青）の払い戻し（償還払い）申請"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/tokubetujidoufuyou.html": {
+  "id": "70dc29fed6a5",
+  "fetched_at": "2026-12-07T02:02:06+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kodomo/teateiryo/tokubetujidoufuyou.html",
+  "chars": 6206,
+  "title": "特別児童扶養手当"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/seishonen/camp/moushikomi.html": {
+  "id": "c46a243ee778",
+  "fetched_at": "2026-12-07T02:06:40+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/seishonen/seishonenshisetsu/seishonen/minamioizumiseishoun/ongakushitsu.html": {
+  "id": "42000f2fc2f3",
+  "fetched_at": "2026-12-07T02:02:11+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/kyoiku/seishonen/seishonenshisetsu/seishonen/minamioizumiseishoun/ongakushitsu.html",
+  "chars": 1209,
+  "title": "南大泉青少年館　音楽練習室のご案内"
+ },
+ "https://www.city.nerima.tokyo.jp/kosodatekyoiku/shussan/iwaikin.html": {
+  "id": "aef4b26a564f",
+  "fetched_at": "2026-12-07T02:02:13+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kosodatekyoiku/shussan/iwaikin.html",
+  "chars": 2069,
+  "title": "第3子誕生祝金"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/bo_college/nerimabousaikouza.html": {
+  "id": "f292d4e861a0",
+  "fetched_at": "2026-12-07T02:02:15+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/bo_college/nerimabousaikouza.html",
+  "chars": 1365,
+  "title": "ねりま防災カレッジ　講座・講習会一覧"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/bohan/bouhanbuza-.html": {
+  "id": "13ce936b4734",
+  "fetched_at": "2026-12-07T02:02:18+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/bohan/bouhanbuza-.html",
+  "chars": 1349,
+  "title": "防犯ブザーの配布"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/bohan/patrolcar/rental.html": {
+  "id": "387a350e5151",
+  "fetched_at": "2026-12-07T02:02:21+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/bohan/patrolcar/rental.html",
+  "chars": 2273,
+  "title": "練馬区安全・安心パトロールカーを貸し出します"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/jishinsonae/burokkubeitekyyo.html": {
+  "id": "4724eeef7049",
+  "fetched_at": "2026-12-07T02:02:23+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/jishinsonae/burokkubeitekyyo.html",
+  "chars": 2947,
+  "title": "ブロック塀等撤去費用助成について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/kasai/mimaikin.html": {
+  "id": "79f83efbe716",
+  "fetched_at": "2026-12-07T02:02:25+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/kasai/mimaikin.html",
+  "chars": 948,
+  "title": "災害見舞金"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/oshirase/20141301.html": {
+  "id": "212a90d77e5e",
+  "fetched_at": "2026-12-07T02:02:27+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/oshirase/20141301.html",
+  "chars": 1308,
+  "title": "練馬区災害ボランティアを募集します"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/bosai/risaisyoumei.html": {
+  "id": "9d8e36099d15",
+  "fetched_at": "2026-12-07T02:02:30+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/bosai/risaisyoumei.html",
+  "chars": 1834,
+  "title": "り災証明書等の発行について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/iken/kakushusodan/kuminsodan/index.html": {
+  "id": "a27434ad9ce5",
+  "fetched_at": "2026-12-07T02:02:32+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/iken/kakushusodan/kuminsodan/index.html",
+  "chars": 3583,
+  "title": "区民相談"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/jinken/hitorioya/home.html": {
+  "id": "f10c88244888",
+  "fetched_at": "2026-12-07T02:06:42+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/jinken/hitorioya/home.html",
+  "chars": 2202,
+  "title": "ひとり親家庭等休養ホーム"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/jinken/hitorioya/homehelp.html": {
+  "id": "efd38abd99ef",
+  "fetched_at": "2026-12-07T02:02:36+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/jinken/hitorioya/homehelp.html",
+  "chars": 1101,
+  "title": "ひとり親家庭ホームヘルプサービス"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/jinken/hitorioya/kateikotogino.html": {
+  "id": "651e6faa61cd",
+  "fetched_at": "2026-12-07T02:06:44+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/jinken/hitorioya/kateikotogino.html",
+  "chars": 2149,
+  "title": "ひとり親家庭高等職業訓練促進給付金等"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/jinken/komatta/hogo.html": {
+  "id": "d89675bec83c",
+  "fetched_at": "2026-12-07T02:02:41+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/jinken/komatta/hogo.html",
+  "chars": 3220,
+  "title": "生活保護"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/jinken/komatta/jyukyokakuhokyuhukin.html": {
+  "id": "009438d3d70f",
+  "fetched_at": "2026-12-07T02:02:43+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/jinken/komatta/jyukyokakuhokyuhukin.html",
+  "chars": 4556,
+  "title": "住居確保給付金（家賃補助）のご案内"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/jinken/senso/mimaikin.html": {
+  "id": "dc2a7ce2793b",
+  "fetched_at": "2026-12-07T02:02:46+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/jinken/senso/mimaikin.html",
+  "chars": 386,
+  "title": "原爆被爆者への見舞金"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/foreigner/sikakusyutoku.html": {
+  "id": "e6b910df5777",
+  "fetched_at": "2026-12-07T02:02:48+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/foreigner/sikakusyutoku.html",
+  "chars": 374,
+  "title": "中長期在留者の資格取得に伴う住民登録の届出"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/foreigner/tokubetueijyuu.html": {
+  "id": "ce2086fd28e1",
+  "fetched_at": "2026-12-07T02:02:50+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/foreigner/tokubetueijyuu.html",
+  "chars": 1917,
+  "title": "特別永住者の方の届出"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/inkan/inkantoroku.html": {
+  "id": "159c3d03d914",
+  "fetched_at": "2026-12-07T02:02:52+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/inkan/inkantoroku.html",
+  "chars": 6722,
+  "title": "印鑑（登録・廃止・亡失）の手続き"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/inkan/shomeisho.html": {
+  "id": "d2e4c5318061",
+  "fetched_at": "2026-12-07T02:02:54+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/inkan/shomeisho.html",
+  "chars": 2794,
+  "title": "印鑑登録証明書（印鑑証明書）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/jukinet/code_henko.html": {
+  "id": "1000b45dd6b2",
+  "fetched_at": "2026-12-07T02:02:57+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/jukinet/code_henko.html",
+  "chars": 1891,
+  "title": "住民票コードの変更"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/kyuuji.html": {
+  "id": "28fabbe74b13",
+  "fetched_at": "2026-12-07T02:02:59+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/kyuuji.html",
+  "chars": 2961,
+  "title": "住民票に旧氏が併記できます"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/setaihenko.html": {
+  "id": "e376c7ab3e50",
+  "fetched_at": "2026-12-07T02:03:01+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/setaihenko.html",
+  "chars": 1591,
+  "title": "世帯変更届（世帯主の変更や同一住所の別世帯を一緒にするときなど）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tenkyo.html": {
+  "id": "a62ef615f4a4",
+  "fetched_at": "2026-12-07T02:03:03+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tenkyo.html",
+  "chars": 3776,
+  "title": "転居届　（練馬区内で引越ししたとき）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tennyu.html": {
+  "id": "40683a7c0ace",
+  "fetched_at": "2026-12-07T02:03:06+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tennyu.html",
+  "chars": 6599,
+  "title": "転入届　（練馬区外（国内）から練馬区に引越したとき）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tennyukokugai.html": {
+  "id": "e91a2fec7679",
+  "fetched_at": "2026-12-07T02:03:08+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tennyukokugai.html",
+  "chars": 3015,
+  "title": "転入届　（国外から練馬区に引越したとき）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tenshutsu.html": {
+  "id": "db04b28f61bd",
+  "fetched_at": "2026-12-07T02:03:10+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/kiroku/tenshutsu.html",
+  "chars": 6948,
+  "title": "転出届　（練馬区外（国内）へ引越しするとき）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/shomei/tohon.html": {
+  "id": "72d9c2dce0ca",
+  "fetched_at": "2026-12-07T02:03:13+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/shomei/tohon.html",
+  "chars": 2199,
+  "title": "戸籍全部事項証明書（戸籍謄本）窓口請求"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/kaisou.html": {
+  "id": "618a23330759",
+  "fetched_at": "2026-12-07T02:03:15+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/kaisou.html",
+  "chars": 1268,
+  "title": "改葬許可の申請（遺骨をほかの場所に移すとき）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/konin.html": {
+  "id": "5d8107d52da1",
+  "fetched_at": "2026-12-07T02:03:17+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/konin.html",
+  "chars": 833,
+  "title": "婚姻届"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/rikon.html": {
+  "id": "61fd52e2346b",
+  "fetched_at": "2026-12-07T02:03:19+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/rikon.html",
+  "chars": 1402,
+  "title": "離婚届"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/shibo.html": {
+  "id": "d146d2907576",
+  "fetched_at": "2026-12-07T02:03:21+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/shibo.html",
+  "chars": 578,
+  "title": "死亡届"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/shussei25.html": {
+  "id": "43c2a37221d7",
+  "fetched_at": "2026-12-07T02:03:24+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/shussei25.html",
+  "chars": 843,
+  "title": "出生届"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/tenseki.html": {
+  "id": "0cd6911c754d",
+  "fetched_at": "2026-12-07T02:03:26+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/todokede/tenseki.html",
+  "chars": 440,
+  "title": "転籍届"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/fuzaiju.html": {
+  "id": "4628a8275d0c",
+  "fetched_at": "2026-12-07T02:03:28+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/fuzaiju.html",
+  "chars": 1019,
+  "title": "不在住証明書"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/ichiran.html": {
+  "id": "453e7e4babdc",
+  "fetched_at": "2026-12-07T02:03:31+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/ichiran.html",
+  "chars": 1200,
+  "title": "住民基本台帳の一部の写しの閲覧について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/koikikofu_kumingai.html": {
+  "id": "56e07e152ffb",
+  "fetched_at": "2026-12-07T02:03:33+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/koikikofu_kumingai.html",
+  "chars": 844,
+  "title": "広域交付住民票の写し（区外に住所のある方）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/madogutikoufu-honnin.html": {
+  "id": "4dce71420f4f",
+  "fetched_at": "2026-12-07T02:03:35+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/madogutikoufu-honnin.html",
+  "chars": 2918,
+  "title": "区民事務所の窓口で住民票の写しを請求する場合（本人または同一世帯の方、本人から頼まれた代理人の方）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/shomei.html": {
+  "id": "42925f294af1",
+  "fetched_at": "2026-12-07T02:03:37+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/koseki/utsushi/shomei.html",
+  "chars": 2933,
+  "title": "住民票記載事項証明"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/kuseisanka/kifu/kifunogoannai.html": {
+  "id": "f2f525547400",
+  "fetched_at": "2026-12-07T02:06:47+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/ansho/shokika_kohteki.html": {
+  "id": "6cd4bed5d12e",
+  "fetched_at": "2026-12-07T02:03:42+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/ansho/shokika_kohteki.html",
+  "chars": 4062,
+  "title": "マイナンバーカード・マイナンバーカード用電子証明書の暗証番号の初期化・再設定（ロックの解除）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/koshin/gaikokujin.html": {
+  "id": "6b0c6625bd66",
+  "fetched_at": "2026-12-07T02:03:44+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/koshin/gaikokujin.html",
+  "chars": 2663,
+  "title": "外国人住民の在留期間更新に伴うマイナンバーカードの手続き"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/koshin/henko.html": {
+  "id": "c60575c33821",
+  "fetched_at": "2026-12-07T02:03:46+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/koshin/henko.html",
+  "chars": 3173,
+  "title": "マイナンバーカードの券面情報の変更（転居・氏名変更など）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/shinsei/shinseihoho.html": {
+  "id": "20a0a96f5c66",
+  "fetched_at": "2026-12-07T02:03:49+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/shinsei/shinseihoho.html",
+  "chars": 4150,
+  "title": "マイナンバーカードの申請方法について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/sonota/funshitsu.html": {
+  "id": "1968d6cae529",
+  "fetched_at": "2026-12-07T02:03:51+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/mynumber/mynumber_card/sonota/funshitsu.html",
+  "chars": 1494,
+  "title": "マイナンバーカードを紛失したとき"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/mynumber/service/densyo.html": {
+  "id": "9afdd23f94c5",
+  "fetched_at": "2026-12-07T02:03:53+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/mynumber/service/densyo.html",
+  "chars": 1598,
+  "title": "公的個人認証サービス・電子証明書について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/hokenryo.html": {
+  "id": "41e110136c87",
+  "fetched_at": "2026-12-07T02:06:53+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/hokenryo.html",
+  "chars": 7065,
+  "title": "後期高齢者医療制度の保険料"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/kaigogassan.html": {
+  "id": "26ce7383ffc8",
+  "fetched_at": "2026-12-07T02:03:58+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/kaigogassan.html",
+  "chars": 1114,
+  "title": "【後期高齢者医療】医療と介護を合わせた自己負担額が高額になったとき（高額介護合算療養費）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/kougakur.html": {
+  "id": "0036d8d81ddc",
+  "fetched_at": "2026-12-07T02:04:00+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/kougakur.html",
+  "chars": 3317,
+  "title": "【後期高齢者医療】医療費が高額になったとき（高額療養費）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/saikoufu.html": {
+  "id": "d7bc799fb385",
+  "fetched_at": "2026-12-07T02:04:02+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/saikoufu.html",
+  "chars": 1022,
+  "title": "【後期高齢者医療】資格確認書等を紛失されたとき（再交付申請）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/seido.html": {
+  "id": "4dd83d644652",
+  "fetched_at": "2026-12-07T02:04:04+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/seido.html",
+  "chars": 3350,
+  "title": "後期高齢者医療制度について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/soufusaki.html": {
+  "id": "4d21ecad9857",
+  "fetched_at": "2026-12-07T02:04:07+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokikorei/soufusaki.html",
+  "chars": 2005,
+  "title": "【後期高齢者医療】送付物の送付先を変更したいとき"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/haraenai.html": {
+  "id": "0a8ff8a3b17d",
+  "fetched_at": "2026-12-07T02:04:09+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/haraenai.html",
+  "chars": 338,
+  "title": "特別な事情による保険料や医療費の減免"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kokuho_hijihatu.html": {
+  "id": "616d0f2f55af",
+  "fetched_at": "2026-12-07T02:04:11+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kokuho_hijihatu.html",
+  "chars": 1582,
+  "title": "非自発的失業者軽減制度"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kokuho_nouhusyoumei.html": {
+  "id": "c02f2fc36fac",
+  "fetched_at": "2026-12-07T02:04:13+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kokuho_nouhusyoumei.html",
+  "chars": 1880,
+  "title": "保険料の納付証明（融資・在留資格他）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kokuhokanpu.html": {
+  "id": "a9af6657b43a",
+  "fetched_at": "2026-12-07T02:04:16+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kokuhokanpu.html",
+  "chars": 2746,
+  "title": "保険料の還付（国保）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kozafurikae.html": {
+  "id": "b117771dc78a",
+  "fetched_at": "2026-12-07T02:04:18+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_hokenryo/kozafurikae.html",
+  "chars": 3351,
+  "title": "保険料の口座振替手続き（国保）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kanyu/dattai.html": {
+  "id": "85d346834f27",
+  "fetched_at": "2026-12-07T02:04:20+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kanyu/dattai.html",
+  "chars": 3344,
+  "title": "脱退の手続き（国保）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kanyu/hokensho_saikofu.html": {
+  "id": "812a6b643af1",
+  "fetched_at": "2026-12-07T02:04:23+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kanyu/hokensho_saikofu.html",
+  "chars": 1843,
+  "title": "資格確認書・資格情報のお知らせ・高齢受給者証の再交付（国保）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kanyu/tetsuzuki.html": {
+  "id": "d49e716a7309",
+  "fetched_at": "2026-12-07T02:04:25+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kanyu/tetsuzuki.html",
+  "chars": 2737,
+  "title": "加入の手続き（国保）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/gassan.html": {
+  "id": "1e9d8d9a985c",
+  "fetched_at": "2026-12-07T02:04:27+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/gassan.html",
+  "chars": 1456,
+  "title": "年間の医療費と介護保険サービスの自己負担額が高額なとき（高額医療・高額介護の合算制度）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/isohi.html": {
+  "id": "0d1c885e6b69",
+  "fetched_at": "2026-12-07T02:04:29+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/isohi.html",
+  "chars": 1497,
+  "title": "移送費の支給"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/kogaku_shikyu.html": {
+  "id": "9de9294a82ea",
+  "fetched_at": "2026-12-07T02:04:31+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/kogaku_shikyu.html",
+  "chars": 5343,
+  "title": "医療機関などで高額な医療費を支払ったとき（高額療養費の支給）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/kokuhoitibuhutanyuyo.html": {
+  "id": "2e0c02e4d7e6",
+  "fetched_at": "2026-12-07T02:04:34+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/kokuhoitibuhutanyuyo.html",
+  "chars": 675,
+  "title": "【国民健康保険】一部負担金の徴収猶予および減免"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/madoguchi.html": {
+  "id": "079a411b995c",
+  "fetched_at": "2026-12-07T02:04:36+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/madoguchi.html",
+  "chars": 6961,
+  "title": "入院等でこれから高額な医療費がかかる場合（限度額適用認定証の申請）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/nennkangairai.html": {
+  "id": "b084ef40193c",
+  "fetched_at": "2026-12-07T02:04:38+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/nennkangairai.html",
+  "chars": 726,
+  "title": "年間の外来受診の自己負担が高額なとき（外来年間合算高額療養費制度）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/shussan_shikyu.html": {
+  "id": "46b2290897ee",
+  "fetched_at": "2026-12-07T02:04:40+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/shussan_shikyu.html",
+  "chars": 1962,
+  "title": "国保に加入している方が出産したとき（出産育児一時金の申請）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/sinngatakoronasyobyo.html": {
+  "id": "c025f91922fd",
+  "fetched_at": "2026-12-07T02:06:55+00:00",
+  "status": 404
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/sosaihi.html": {
+  "id": "cced6e85aed4",
+  "fetched_at": "2026-12-07T02:04:45+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/sosaihi.html",
+  "chars": 1513,
+  "title": "国保に加入している方が亡くなったとき（葬祭費の支給）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/tokuteishitsubyo.html": {
+  "id": "aa19474c94b1",
+  "fetched_at": "2026-12-07T02:04:47+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminkenkohoken/hoken_kyufu/tokuteishitsubyo.html",
+  "chars": 1932,
+  "title": "「人工透析を必要とする慢性腎不全」「血友病」「抗ウイルス剤を投与している後天性免疫不全症候群」で治療を受けている方"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminnenkin/nenkin_tetsuzuki/nenkin_hokenryo/menjo.html": {
+  "id": "a3bc9fd626ae",
+  "fetched_at": "2026-12-07T02:04:50+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminnenkin/nenkin_tetsuzuki/nenkin_hokenryo/menjo.html",
+  "chars": 4219,
+  "title": "保険料の納付が困難なときの免除（年金）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminnenkin/nenkin_tetsuzuki/nenkin_hokenryo/taino.html": {
+  "id": "9b062779a981",
+  "fetched_at": "2026-12-07T02:04:52+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminnenkin/nenkin_tetsuzuki/nenkin_hokenryo/taino.html",
+  "chars": 2038,
+  "title": "保険料の学生納付特例制度（年金）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminnenkin/nenkin_tetsuzuki/yoshikisyu.html": {
+  "id": "4c02a29e7355",
+  "fetched_at": "2026-12-07T02:04:54+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/nenkinhoken/kokuminnenkin/nenkin_tetsuzuki/yoshikisyu.html",
+  "chars": 1372,
+  "title": "申請・届出様式集（年金）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/sumai/baiku/kari_nan.html": {
+  "id": "a5e8ee99db92",
+  "fetched_at": "2026-12-07T02:04:56+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/baiku/kari_nan.html",
+  "chars": 1289,
+  "title": "自動車の臨時運行許可（仮ナンバー）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/sumai/takuchi/jutaku_no.html": {
+  "id": "998fec7b9f3d",
+  "fetched_at": "2026-12-07T02:04:59+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/takuchi/jutaku_no.html",
+  "chars": 553,
+  "title": "住居表示（住居番号の届出）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/sumai/takuchi/jutaku_shomeisho.html": {
+  "id": "f8cd98a41849",
+  "fetched_at": "2026-12-07T02:05:01+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/takuchi/jutaku_shomeisho.html",
+  "chars": 333,
+  "title": "住居表示（住居表示変更証明書）"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/sumai/takuchi/shokai.html": {
+  "id": "e0edda08085c",
+  "fetched_at": "2026-12-07T02:05:04+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/sumai/takuchi/shokai.html",
+  "chars": 618,
+  "title": "家屋の工事（修繕・増改築）の業者紹介"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/genmen/kcar.html": {
+  "id": "7c3a0f12efd5",
+  "fetched_at": "2026-12-07T02:05:07+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/genmen/kcar.html",
+  "chars": 3407,
+  "title": "軽自動車税の減免"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/genmen/zeigenmen.html": {
+  "id": "197834f57a64",
+  "fetched_at": "2026-12-07T02:05:09+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/genmen/zeigenmen.html",
+  "chars": 3370,
+  "title": "特別区民税・都民税（住民税）の減免"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/nakunararetakata-zei.html": {
+  "id": "bc6d0fb42484",
+  "fetched_at": "2026-12-07T02:05:11+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/nakunararetakata-zei.html",
+  "chars": 1230,
+  "title": "亡くなられた方の税金について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/nouzeikanrinin.html": {
+  "id": "94fc539443cf",
+  "fetched_at": "2026-12-07T02:05:14+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/genmen/nouzeikanrinin.html",
+  "chars": 1676,
+  "title": "納税管理人および書類送付先変更に関する手続きについて"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/jyuminzei/tochikabushiki/kabusiki.html": {
+  "id": "972f066dc805",
+  "fetched_at": "2026-12-07T02:05:16+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/jyuminzei/tochikabushiki/kabusiki.html",
+  "chars": 3635,
+  "title": "株式等の譲渡益や配当に対する税金"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/kei-jidousha/toroku_haisha/shasyubetu-madoguchi.html": {
+  "id": "8a2a5509a47d",
+  "fetched_at": "2026-12-07T02:05:18+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/kei-jidousha/toroku_haisha/shasyubetu-madoguchi.html",
+  "chars": 617,
+  "title": "車種別の登録・廃車受付窓口一覧"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/shomei/juuminzei_shoumei/naiyou.html": {
+  "id": "21bb3ce361c7",
+  "fetched_at": "2026-12-07T02:05:23+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/shomei/juuminzei_shoumei/naiyou.html",
+  "chars": 1603,
+  "title": "特別区民税・都民税（住民税）の証明書について"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/shomei/keijidousha_shoumei/madoguti-shinsei.html": {
+  "id": "220cea43a548",
+  "fetched_at": "2026-12-07T02:05:25+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/shomei/keijidousha_shoumei/madoguti-shinsei.html",
+  "chars": 2116,
+  "title": "窓口での軽自動車税納税証明書の交付申請"
+ },
+ "https://www.city.nerima.tokyo.jp/kurashi/zei/zeishinkoku/shinkoku.html": {
+  "id": "7531f0e635b0",
+  "fetched_at": "2026-12-07T02:05:27+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kurashi/zei/zeishinkoku/shinkoku.html",
+  "chars": 6889,
+  "title": "特別区民税・都民税（住民税）の申告"
+ },
+ "https://www.city.nerima.tokyo.jp/kusei/fufuku/sinsaseikyuu.html": {
+  "id": "ad99daa3b842",
+  "fetched_at": "2026-12-07T02:06:57+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kusei/fufuku/sinsaseikyuu.html",
+  "chars": 2960,
+  "title": "審査請求"
+ },
+ "https://www.city.nerima.tokyo.jp/kusei/johokokai/johokokai/gaiyo.html": {
+  "id": "d5a442ecb7b9",
+  "fetched_at": "2026-12-07T02:05:32+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kusei/johokokai/johokokai/gaiyo.html",
+  "chars": 2080,
+  "title": "情報公開制度の概要"
+ },
+ "https://www.city.nerima.tokyo.jp/kusei/koho/kuho/hiroba.html": {
+  "id": "baf4e91777bc",
+  "fetched_at": "2026-12-07T02:05:34+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kusei/koho/kuho/hiroba.html",
+  "chars": 1050,
+  "title": "区民のひろば掲載申し込みについて"
+ },
+ "https://www.city.nerima.tokyo.jp/kusei/koho/kuho/souhu.html": {
+  "id": "a9f6679352f4",
+  "fetched_at": "2026-12-07T02:05:36+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kusei/koho/kuho/souhu.html",
+  "chars": 939,
+  "title": "「ねりま区報送付サービス」の申し込み"
+ },
+ "https://www.city.nerima.tokyo.jp/kusei/koho/mail/nerima_mail.html": {
+  "id": "bdce7ad45ebd",
+  "fetched_at": "2026-12-07T02:05:38+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kusei/koho/mail/nerima_mail.html",
+  "chars": 2339,
+  "title": "ねりま情報メール"
+ },
+ "https://www.city.nerima.tokyo.jp/kusei/saiyo/kaikei.html": {
+  "id": "a5697af350b2",
+  "fetched_at": "2026-12-07T02:05:41+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/kusei/saiyo/kaikei.html",
+  "chars": 2272,
+  "title": "【登録制】会計年度任用職員（サポートスタッフ）"
+ },
+ "https://www.city.nerima.tokyo.jp/shisetsu/bunka/sankakucenter/yell.html": {
+  "id": "8690d7c3f4ea",
+  "fetched_at": "2026-12-07T02:05:43+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/shisetsu/bunka/sankakucenter/yell.html",
+  "chars": 3457,
+  "title": "男女共同参画センターえーる（施設案内）"
+ },
+ "https://www.city.nerima.tokyo.jp/shisetsu/kodomo/hoikuenlist/enchou-hoiku.html": {
+  "id": "89609a3fd169",
+  "fetched_at": "2026-12-07T02:05:45+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/shisetsu/kodomo/hoikuenlist/enchou-hoiku.html",
+  "chars": 317,
+  "title": "延長保育"
+ },
+ "https://www.city.nerima.tokyo.jp/shisetsu/ku/ku/kaigishitsu_h25.html": {
+  "id": "f8cbc286518c",
+  "fetched_at": "2026-12-07T02:05:48+00:00",
+  "status": 200,
+  "final_url": "https://www.city.nerima.tokyo.jp/shisetsu/ku/ku/kaigishitsu_h25.html",
+  "chars": 1099,
+  "title": "会議室（本庁舎19階・20階・アトリウム地下）"
+ }
+}

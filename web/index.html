@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手続案内チャット — クラウドとローカルの判定モデルの比較デモ</title>
+<style>
+:root{--bg:#eef0f3;--ink:#1b1f24;--ink2:#5b6470;--line:#e3e6ea;--gem:#257de0;--loc:#f47230;--app:#0f7b6c;--app-soft:#e6f3f1;--good:#0b8a5a;--bad:#c8372d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden}
+.stage{display:grid;grid-template-columns:380px 240px 380px;justify-content:center;gap:28px;padding:18px 16px 24px}
+.side-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 6px 8px}
+.side-head .eng{font-weight:700;display:flex;align-items:center;gap:8px;font-size:15px}
+.side-head .eng i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.side-head .sub{font-size:12px;color:var(--ink2);font-weight:400}
+.timer{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.timer small{font-size:14px;font-weight:600;margin-left:2px}
+
+/* スマホ */
+.phone{width:380px;height:760px;background:#111;border-radius:46px;padding:12px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.screen{width:100%;height:100%;background:#f4f6f8;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;background:#fff}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:96px;height:26px;background:#111;border-radius:14px;z-index:3}
+.appbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px 10px;display:flex;align-items:center;gap:10px}
+.appbar .logo{width:34px;height:34px;border-radius:10px;background:var(--app);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+.appbar .name{font-weight:700;font-size:15px;line-height:1.2}
+.appbar .desc{font-size:11px;color:var(--ink2)}
+.chat{flex:1;overflow-y:auto;padding:14px 12px 18px;scroll-behavior:smooth}
+.chat::-webkit-scrollbar{width:0}
+.msg{display:flex;gap:8px;margin:0 0 12px;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .av{width:30px;height:30px;border-radius:50%;background:var(--app);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.bubble{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;max-width:290px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.msg.me{justify-content:flex-end}
+.msg.me .bubble{background:var(--app);color:#fff;border-radius:16px 4px 16px 16px}
+.meta{font-size:11px;color:var(--ink2);margin:4px 0 0}
+.typing{display:flex;align-items:center;gap:8px;color:var(--ink2);font-size:13px}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#b4bcc6;margin-right:3px;animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.prog{height:4px;background:#e6e9ee;border-radius:2px;margin-top:8px;overflow:hidden}
+.prog div{height:100%;background:var(--app);width:0;transition:width .2s}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.chip{font-size:11px;background:var(--app-soft);color:var(--app);border-radius:999px;padding:1px 8px;font-weight:600}
+
+/* 手続のアコーディオン */
+.procs{margin:8px -4px 0}
+details.proc{border:1px solid var(--line);border-radius:12px;margin:0 0 6px;background:#fff;overflow:hidden}
+details.proc summary{list-style:none;cursor:pointer;padding:9px 10px;display:flex;align-items:center;gap:8px}
+details.proc summary::-webkit-details-marker{display:none}
+.num{width:20px;height:20px;border-radius:50%;background:var(--app-soft);color:var(--app);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.pt{flex:1;min-width:0}
+.pt b{display:block;font-size:13px;line-height:1.35}
+.pt span{font-size:11px;color:var(--ink2)}
+.chev{flex:none;color:var(--ink2);transition:transform .2s;font-size:12px}
+details[open] .chev{transform:rotate(180deg)}
+.pd{padding:0 12px 10px 38px;font-size:12px}
+.pd dl{display:grid;grid-template-columns:72px 1fr;gap:3px 6px;margin:0 0 6px}
+.pd dt{color:var(--ink2)}.pd dd{margin:0}
+.conf{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:11px;margin:4px 0 6px}
+.conf .bar{flex:1;height:5px;background:#e6e9ee;border-radius:3px;overflow:hidden}
+.conf .bar div{height:100%;background:var(--app)}
+.pd a{color:var(--app);font-weight:600;text-decoration:none}
+.near summary .pt b{font-weight:500;color:var(--ink2)}
+.more{font-size:12px;color:var(--ink2);margin:10px 0 4px}
+
+.inputbar{background:#fff;border-top:1px solid var(--line);padding:10px 12px 22px;display:flex;gap:8px;align-items:center}
+.inputbar .field{flex:1;background:#f1f3f5;border-radius:20px;padding:8px 14px;font-size:13px;min-height:36px;color:var(--ink)}
+.inputbar .field:empty::before{content:"相談内容を入力";color:#9aa3ad}
+.inputbar .send{width:36px;height:36px;border-radius:50%;background:var(--app);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
+
+/* イントロ(スマホの中の紹介画面) */
+.intro{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:40px 30px;color:#fff;transition:opacity .6s,transform .6s}
+.intro.hide{opacity:0;transform:scale(.96);pointer-events:none}
+.intro.gemini{background:linear-gradient(160deg,#1c5fb8,#257de0 55%,#5aa6f0)}
+.intro.decision{background:linear-gradient(160deg,#b8501c,#f47230 55%,#f7a06a)}
+.intro .kind{font-size:13px;font-weight:700;letter-spacing:.1em;opacity:.85}
+.intro .nm{font-size:30px;font-weight:800;line-height:1.2;margin:6px 0 2px}
+.intro .md{font-size:13px;opacity:.85;margin-bottom:22px;font-family:ui-monospace,Menlo,monospace}
+.intro ul{list-style:none;padding:0;margin:0}
+.intro li{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:14px;line-height:1.45}
+.intro li b{display:block;font-size:12px;opacity:.85;font-weight:600}
+
+/* 中央 */
+.center{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:14px;padding-top:30px}
+.center h1{font-size:18px;margin:0;line-height:1.4}
+.center p{margin:0;font-size:12px;color:var(--ink2)}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
+.q label{font-size:11px;color:var(--ink2);display:block}
+button{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+.vs{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.vs .row{display:flex;align-items:center;gap:6px;font-size:12px;margin:4px 0}
+.vs .row span{width:62px;flex:none}
+.vs .track{flex:1;height:10px;background:#eceff3;border-radius:3px;overflow:hidden}
+.vs .fill{height:100%;width:0;border-radius:0 3px 3px 0}
+.ff{display:none;align-self:center;background:var(--ink);color:#fff;font-weight:800;font-size:20px;border-radius:999px;padding:6px 18px;letter-spacing:.05em;animation:pulse 1s infinite}
+.ff.on{display:block}
+@keyframes pulse{50%{opacity:.6}}
+.foot{font-size:11px;color:var(--ink2)}
+
+/* 比較結果(大きく) */
+.result{position:fixed;inset:0;background:rgba(20,24,30,.55);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity .5s}
+.result.show{opacity:1;pointer-events:auto}
+.panel{background:#fff;border-radius:24px;padding:28px 34px 24px;width:1060px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.panel h2{margin:0 0 4px;font-size:15px;color:var(--ink2);font-weight:600}
+.panel .q2{font-size:16px;font-weight:700;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:180px 1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.grid > div{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.grid .hd{font-weight:800;font-size:17px;gap:8px}
+.grid .hd i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.grid .lab{color:var(--ink2);font-size:13px;font-weight:600}
+.grid .v{font-size:34px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px;gap:10px}
+.grid .v small{font-size:14px;font-weight:600;color:var(--ink2);letter-spacing:0}
+.grid .v.win{color:var(--good)}
+.heads{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.head{border-radius:16px;padding:14px 18px;background:#f4f6f8}
+.head .k{font-size:13px;color:var(--ink2);font-weight:700}
+.head .t{font-size:26px;font-weight:800;line-height:1.3}
+.head .s{font-size:12px;color:var(--ink2);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section>
+    <div class="side-head"><div class="eng"><i style="background:var(--gem)"></i>Gemini <span class="sub">クラウド</span></div>
+      <div class="timer" id="t-gemini">0.0<small>秒</small></div></div>
+    <div class="phone"><div class="screen" id="ph-gemini"></div></div>
+  </section>
+
+  <section class="center">
+    <h1>同じ相談を、2つの<br>判定AIに同時に送ります</h1>
+    <p>どちらも「この手続は必要か」を確率で答える判定専用のモデルです。左はクラウド、右はこのPCの中で動きます。</p>
+    <div class="q"><label>相談(ダミー)</label><span id="q">子どもが生まれました。夫婦とも国民健康保険に入っています。</span></div>
+    <button id="run">両方に送信</button>
+    <div class="vs">
+      <div class="row"><span>Gemini</span><div class="track"><div class="fill" id="b-gemini" style="background:var(--gem)"></div></div></div>
+      <div class="row"><span>Nimble</span><div class="track"><div class="fill" id="b-decision" style="background:var(--loc)"></div></div></div>
+    </div>
+    <div class="ff" id="ff">▶▶ 3倍速</div>
+    <p class="foot" id="foot">データ: 練馬区 手続一覧(CC BY 4.0)をもとにした検証用の画面です。</p>
+  </section>
+
+  <section>
+    <div class="side-head"><div class="eng"><i style="background:var(--loc)"></i>Nimble <span class="sub">ローカル</span></div>
+      <div class="timer" id="t-decision">0.0<small>秒</small></div></div>
+    <div class="phone"><div class="screen" id="ph-decision"></div></div>
+  </section>
+</div>
+
+<div class="result" id="result"><div class="panel" id="panel"></div></div>
+
+<script>
+const ENGINES = ["gemini", "decision"];
+const NAMES = {gemini: "Gemini", decision: "Nimble"};
+const INTRO = {
+  gemini: `<div class="kind">クラウドの判定モデル</div><div class="nm">Gemini<br>Decisions API</div><div class="md">gemini-decision-1</div>
+    <ul><li><b>どこで動く</b>Google のクラウド</li><li><b>しくみ</b>数十問の「必要か?」をまとめて1回で判定</li>
+    <li><b>データ</b>相談文は外部(Google)に送られる</li><li><b>費用</b>入力 100 万トークンあたり 0.10 ドル</li></ul>`,
+  decision: `<div class="kind">ローカルの判定モデル</div><div class="nm">Nimble 9B</div><div class="md">nimble:9b-q4_K_M(Ollama)</div>
+    <ul><li><b>どこで動く</b>この Mac mini の中(メモリ 16GB)</li><li><b>しくみ</b>Ollama の判定 API(Jev と同じ形)で判定</li>
+    <li><b>データ</b>外部に出ない</li><li><b>費用</b>電気代のみ(Bespoke Labs 製、Apache 2.0)</li></ul>`,
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const state = {};
+let META = null;
+fetch("/api/meta").then(r => r.json()).then(m => META = m);
+
+function screenHTML(e){
+  return `<div class="notch"></div><div class="intro ${e}">${INTRO[e]}</div>
+  <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+  <div class="appbar"><div class="logo">手</div><div><div class="name">くらしの手続案内</div><div class="desc">AI がご相談に必要な手続をご案内します</div></div></div>
+  <div class="chat"><div class="msg"><div class="av">AI</div><div class="bubble">こんにちは。どんなことでお困りですか?<br>状況を入力していただくと、必要な手続をご案内します。</div></div></div>
+  <div class="inputbar"><div class="field"></div><div class="send">↑</div></div>`;
+}
+for (const e of ENGINES) $("ph-" + e).innerHTML = screenHTML(e);
+
+const chat = e => $("ph-" + e).querySelector(".chat");
+function push(e, html, cls = ""){
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.innerHTML = html;
+  chat(e).appendChild(d);
+  chat(e).scrollTop = chat(e).scrollHeight;
+  return d;
+}
+
+function procHTML(c, n, near){
+  const rows = [["必要な場面", c.scene], ["期限", c.deadline], ["対象", c.target], ["担当", c.dept]].filter(r => r[1])
+    .map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
+  return `<details class="proc ${near ? "near" : ""}"><summary>${near ? "" : `<span class="num">${n}</span>`}
+      <span class="pt"><b>${esc(c.title)}</b><span>${esc(c.dept)}</span></span><span class="chev">▼</span></summary>
+    <div class="pd"><div class="conf">必要な確率<div class="bar"><div style="width:${c.p * 100}%"></div></div>${c.p.toFixed(2)}</div>
+      <dl>${rows}</dl>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">区のページで詳しく見る ›</a>` : ""}</div></details>`;
+}
+
+function tick(){
+  const now = performance.now();
+  const secs = ENGINES.map(e => state[e] ? (state[e].done ?? (now - state[e].t0) / 1000) : 0);
+  const max = Math.max(10, ...secs) * 1.05;
+  ENGINES.forEach((e, k) => {
+    $("t-" + e).innerHTML = `${secs[k].toFixed(1)}<small>秒</small>`;
+    $("b-" + e).style.width = (secs[k] / max * 100) + "%";
+  });
+}
+
+async function runEngine(e, query, candidates){
+  const s = state[e] = {t0: performance.now()};
+  const wait = push(e, `<div class="av">AI</div><div class="bubble"><div class="typing"><span class="dots"><span></span><span></span><span></span></span><span class="tt">ご相談の内容を確認しています</span></div><div class="prog"><div></div></div></div>`);
+  const tt = wait.querySelector(".tt"), pg = wait.querySelector(".prog div");
+  const res = await fetch("/api/run", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({engine: e, query, candidates})});
+  const reader = res.body.getReader(), dec = new TextDecoder();
+  let buf = "";
+  for (;;) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    buf += dec.decode(value, {stream: true});
+    let i;
+    while ((i = buf.indexOf("\n")) >= 0) {
+      const ev = JSON.parse(buf.slice(0, i)); buf = buf.slice(i + 1);
+      if (ev.type === "stage" && ev.status === "start") {
+        if (ev.stage === "tags") { tt.textContent = "ご相談の状況を確認しています"; pg.style.width = "8%"; }
+        else { tt.textContent = `関係しそうな手続 ${ev.total} 件を確認しています`; pg.style.width = "15%"; }
+      } else if (ev.type === "progress" && ev.stage === "judge") {
+        tt.textContent = `関係しそうな手続を確認しています(${ev.done}/${ev.total})`; pg.style.width = (15 + ev.done / ev.total * 85) + "%";
+      } else if (ev.type === "result") {
+        s.done = (performance.now() - s.t0) / 1000; s.result = ev; tick();
+        wait.remove();
+        const used = ev.tags.filter(t => t.p >= 0.5).map(t => `<span class="chip">${esc(t.label)}</span>`).join("");
+        push(e, `<div class="av">AI</div><div class="bubble">
+          ${used ? `<div class="chips">${used}</div>` : ""}
+          ご状況から、必要と思われる手続は <b>${ev.selected.length} 件</b>です。タップすると詳しい内容を確認できます。
+          <div class="procs">${ev.selected.map((c, n) => procHTML(c, n + 1)).join("")}</div>
+          ${ev.near.length ? `<div class="more">場合によっては必要な手続</div><div class="procs">${ev.near.map(c => procHTML(c, 0, true)).join("")}</div>` : ""}
+          <div class="meta">${s.done.toFixed(1)} 秒で回答 ・ 候補 ${ev.n_candidates} 件を確認</div></div>`);
+        const msgs = chat(e).querySelectorAll(".msg");
+        chat(e).scrollTop = msgs[msgs.length - 2].offsetTop - 12;
+      } else if (ev.type === "error") {
+        s.done = (performance.now() - s.t0) / 1000;
+        wait.remove();
+        push(e, `<div class="av">AI</div><div class="bubble">申し訳ありません。エラーが発生しました。<div class="meta">${esc(ev.message)}</div></div>`);
+      }
+    }
+  }
+}
+
+async function typeInto(text){
+  const fields = ENGINES.map(e => $("ph-" + e).querySelector(".field"));
+  for (let i = 1; i <= text.length; i++) { fields.forEach(f => f.textContent = text.slice(0, i)); await sleep(45); }
+  await sleep(300);
+  fields.forEach(f => f.textContent = "");
+}
+
+// 録画スクリプトから呼ぶ(早送りの区間の表示)
+const REC = location.hash.includes("rec") || location.search.includes("rec");  // 録画時は比較結果をスクリプトから出す
+window.setFast = on => $("ff").classList.toggle("on", on);
+
+function score(e){
+  const r = state[e].result, g = META.sample;
+  const ids = r ? r.selected.map(c => c.id) : [];
+  return {hit: g.required.filter(id => ids.includes(id)).length, need: g.required.length,
+          extra: ids.filter(id => !g.required.includes(id) && !g.acceptable.includes(id)).length, out: ids.length};
+}
+
+function showResult(){
+  const g = state.gemini.done, d = state.decision.done;
+  const sg = score("gemini"), sd = score("decision"), bg = META.bench.gemini, bd = META.bench.decision;
+  const pc = x => x == null ? "—" : Math.round(x * 100) + "%";
+  const win = (a, b, lowBetter) => (lowBetter ? a < b : a > b) ? "win" : "";
+  const fast = g <= d ? "Gemini" : "Nimble", ratio = Math.max(g, d) / Math.min(g, d);
+  const acc = sg.hit === sd.hit && sg.extra === sd.extra ? "この相談では同じ" :
+              (sg.hit - sg.extra > sd.hit - sd.extra ? "この相談では Gemini が上" : "この相談では Nimble が上");
+  $("panel").innerHTML = `<h2>比較結果</h2><div class="q2">相談:「${esc(META.sample.q)}」</div>
+    <div class="grid">
+      <div></div><div class="hd"><i style="background:var(--gem)"></i>Gemini(クラウド)</div><div class="hd"><i style="background:var(--loc)"></i>Nimble 9B(ローカル)</div>
+      <div class="lab">回答までの時間</div><div class="v ${win(g, d, true)}">${g.toFixed(1)}<small>秒</small></div><div class="v ${win(d, g, true)}">${d.toFixed(1)}<small>秒</small></div>
+      <div class="lab">必須の手続を出せた数<br>(この相談)</div><div class="v ${win(sg.hit, sd.hit)}">${sg.hit} / ${sg.need}</div><div class="v ${win(sd.hit, sg.hit)}">${sd.hit} / ${sd.need}</div>
+      <div class="lab">不要な手続を出した数<br>(この相談)</div><div class="v ${win(sg.extra, sd.extra, true)}">${sg.extra}<small>件</small></div><div class="v ${win(sd.extra, sg.extra, true)}">${sd.extra}<small>件</small></div>
+      <div class="lab">5問の検証<br>必須の再現率 / 適合率</div><div class="v ${win(bg.recall, bd.recall)}">${pc(bg.recall)}<small>/ ${pc(bg.precision)}</small></div><div class="v ${win(bd.recall, bg.recall)}">${pc(bd.recall)}<small>/ ${pc(bd.precision)}</small></div>
+      <div class="lab">データの外部送信</div><div class="v" style="font-size:20px">あり<small>Google に送信</small></div><div class="v win" style="font-size:20px">なし<small>PCの中で完結</small></div>
+    </div>
+    <div class="heads">
+      <div class="head"><div class="k">速さ</div><div class="t">${fast} が約 ${Math.round(ratio)} 倍速い</div><div class="s">ローカルは Mac mini(メモリ 16GB)。候補 ${state.decision.result?.n_candidates ?? "—"} 件を12件ずつ判定</div></div>
+      <div class="head"><div class="k">精度</div><div class="t">${acc}</div><div class="s">5問の検証では、Gemini が必須の手続をすべて出し、Nimble は ${pc(bd.recall)} だった(適合率は同じ ${pc(bg.precision)})</div></div>
+    </div>`;
+  $("result").classList.add("show");
+}
+$("result").onclick = () => $("result").classList.remove("show");
+
+$("run").onclick = async () => {
+  const query = $("q").textContent.trim();
+  $("run").disabled = true; $("result").classList.remove("show");
+  for (const e of ENGINES) { delete state[e]; $("ph-" + e).querySelector(".intro")?.classList.add("hide"); }
+  tick();
+  await sleep(700);
+  await typeInto(query);
+  for (const e of ENGINES) push(e, `<div class="bubble">${esc(query)}</div>`, "me");
+  let ticker;
+  try {
+    const r = await (await fetch("/api/retrieve", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({query})})).json();
+    if (r.error) throw new Error(r.error);
+    $("foot").textContent = `共通の前処理:埋め込み検索で候補 ${r.candidates.length} 件に絞り込み(${r.sec.toFixed(1)} 秒、比較の時間に含めない)。データ: 練馬区 手続一覧(CC BY 4.0)。`;
+    ticker = setInterval(tick, 100);
+    await Promise.all(ENGINES.map(e => runEngine(e, query, r.candidates)));
+    clearInterval(ticker); tick();
+    window.__done = true;
+    if (!REC) { await sleep(2500); showResult(); }
+  } catch (err) {
+    clearInterval(ticker);
+    $("foot").textContent = err.message;
+  }
+  $("run").disabled = false;
+};
+</script>
+</body>
+</html>

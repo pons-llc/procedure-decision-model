@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コンセプト:相談から申請・審査まで — ディシジョンモデルの未来像</title>
+<style>
+:root{--bg:#eef0f3;--ink:#1b1f24;--ink2:#5b6470;--line:#e3e6ea;--app:#0f7b6c;--app-soft:#e6f3f1;--gem:#257de0;--good:#0b8a5a;--mock:#8a5cd0;--mock-soft:#f1ebfb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;overflow:hidden;width:1080px;height:1080px}
+/* 上の帯:タイトル・いまのステップ・経過時間 */
+.top{display:flex;align-items:center;gap:20px;padding:22px 34px 14px}
+.top .ttl{font-size:25px;font-weight:800;line-height:1.3;flex:none}
+.cur{flex:1;background:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);min-width:0}
+.cur .no{background:var(--ink);color:#fff;border-radius:10px;padding:4px 10px;font-weight:800;font-size:16px;flex:none}
+.cur .nm{font-size:21px;font-weight:800;line-height:1.25}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:1px 8px;margin-top:3px}
+.tag.real{background:#e3effc;color:var(--gem)}
+.tag.mock{background:var(--mock-soft);color:var(--mock)}
+.dotsbar{display:flex;gap:5px;margin-left:auto;flex:none}
+.dotsbar i{width:10px;height:10px;border-radius:50%;background:#d9dde3}
+.dotsbar i.done{background:var(--good)}.dotsbar i.on{background:var(--ink)}
+.clock{flex:none;text-align:right}
+.clock span{display:block;font-size:13px;color:var(--ink2)}
+.clock b{font-size:34px;font-variant-numeric:tabular-nums;line-height:1}
+.stage{display:grid;grid-template-columns:470px 520px;gap:22px;padding:4px 34px 0}
+
+/* スマホ */
+.phone{width:470px;height:840px;background:#111;border-radius:54px;padding:13px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.screen{width:100%;height:100%;background:#f4f6f8;border-radius:42px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:15px;font-weight:600;background:#fff}
+.notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:110px;height:30px;background:#111;border-radius:16px;z-index:5}
+.appbar{background:#fff;border-bottom:1px solid var(--line);padding:8px 18px 12px;display:flex;align-items:center;gap:12px}
+.appbar .logo{width:40px;height:40px;border-radius:12px;background:var(--app);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.appbar .name{font-weight:800;font-size:19px;line-height:1.2}
+.appbar .desc{font-size:13px;color:var(--ink2)}
+.chat{flex:1;overflow-y:auto;padding:16px 14px 20px;scroll-behavior:smooth}
+.chat::-webkit-scrollbar{width:0}
+.msg{display:flex;gap:8px;margin:0 0 14px;animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg .av{width:36px;height:36px;border-radius:50%;background:var(--app);color:#fff;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.bubble{background:#fff;border-radius:4px 18px 18px 18px;padding:12px 14px;max-width:370px;box-shadow:0 1px 2px rgba(0,0,0,.05);font-size:17px}
+.msg.me{justify-content:flex-end}
+.msg.me .bubble{background:var(--app);color:#fff;border-radius:18px 4px 18px 18px}
+.typing .dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b4bcc6;margin-right:3px;animation:b 1s infinite}
+.typing .dots span:nth-child(2){animation-delay:.15s}.typing .dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.list{margin:8px 0 0;padding:0;list-style:none}
+.list li{border:1px solid var(--line);border-radius:12px;padding:8px 11px;margin:0 0 6px;font-size:16px;display:flex;gap:9px;align-items:center;background:#fff;line-height:1.35}
+.list li .ck{width:22px;height:22px;border-radius:6px;background:var(--app);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.list li .st{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap}
+.list li small{display:block;color:var(--ink2);font-size:13.5px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:4px 8px;font-size:16px;margin:6px 0 0}
+.kv dt{color:var(--ink2)}.kv dd{margin:0;font-weight:700}
+.btn{display:block;text-align:center;background:var(--app);color:#fff;border-radius:12px;padding:11px;font-weight:800;margin-top:10px;font-size:17px}
+.btn.pressed{transform:scale(.97);filter:brightness(.9)}
+.photo{height:96px;border-radius:12px;background:repeating-linear-gradient(45deg,#f3f4f6,#f3f4f6 8px,#e9ecef 8px,#e9ecef 16px);display:flex;align-items:center;justify-content:center;color:var(--ink2);font-size:15px;margin-top:8px;border:1px dashed #c9ced6}
+.inputbar{background:#fff;border-top:1px solid var(--line);padding:12px 14px 24px;display:flex;gap:9px;align-items:center}
+.inputbar .field{flex:1;background:#f1f3f5;border-radius:22px;padding:9px 16px;font-size:17px;min-height:42px}
+.inputbar .field:empty::before{content:"メッセージを入力";color:#9aa3ad}
+.inputbar .send{width:42px;height:42px;border-radius:50%;background:var(--app);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:20px 22px 34px;box-shadow:0 -10px 30px rgba(0,0,0,.15);transform:translateY(105%);transition:transform .45s ease;z-index:4}
+.sheet.show{transform:none}
+.sheet h3{margin:0 0 4px;font-size:21px}
+.sheet p{margin:0 0 8px;font-size:15px;color:var(--ink2)}
+.nfc{height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.card{width:140px;height:88px;border-radius:12px;background:linear-gradient(135deg,#dfe7f2,#c8d5e8);border:1px solid #b7c6db;position:relative;animation:tap 1.4s infinite}
+.card::after{content:"カード(イメージ)";position:absolute;bottom:6px;left:8px;font-size:12px;color:#56657a}
+@keyframes tap{50%{transform:translateY(-10px)}}
+.ok{font-size:52px;color:var(--good);font-weight:800}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.25);opacity:0;transition:opacity .3s;z-index:3;pointer-events:none}
+.dim.show{opacity:1}
+
+/* 右:裏側の判定 */
+.back h2{font-size:22px;margin:4px 0 4px}
+.back .sub{font-size:16px;color:var(--ink2);margin:0 0 12px;min-height:72px;line-height:1.45}
+.back .sub b{color:var(--mock)}
+.qs{display:flex;flex-direction:column;gap:8px;max-height:720px;overflow:hidden}
+.q{background:#fff;border-radius:12px;padding:10px 13px;font-size:16.5px;animation:in .3s ease-out;border-left:4px solid var(--gem);line-height:1.4}
+.q.mock{border-left-color:var(--mock)}
+.q .t code{display:none}
+.q .bar{display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--ink2);font-size:14px}
+.q .bar div{flex:1;height:7px;background:#e6e9ee;border-radius:4px;overflow:hidden}
+.q .bar i{display:block;height:100%;background:var(--gem);transition:width .6s}
+.q.mock .bar i{background:var(--mock)}
+.q .bar b{color:var(--ink);width:40px;text-align:right;font-variant-numeric:tabular-nums;font-size:17px}
+.q .why{color:var(--ink2);font-size:14.5px;margin-top:3px}
+.q .src{font-size:16px;font-weight:700;margin-top:2px;color:var(--mock)}
+
+.note{position:fixed;left:0;right:0;bottom:0;text-align:center;font-size:14.5px;color:var(--ink2);padding:8px 20px;background:rgba(255,255,255,.85);line-height:1.4}
+.note b{color:var(--mock)}
+/* 最後のまとめ */
+.end{position:fixed;inset:0;background:rgba(20,24,30,.6);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;z-index:10;opacity:0;pointer-events:none;transition:opacity .6s}
+.end.show{opacity:1}
+.end .panel{background:#fff;border-radius:28px;padding:38px 40px;width:980px;text-align:center}
+.end .k{font-size:20px;color:var(--ink2);font-weight:800}
+.end .t{font-size:46px;font-weight:800;line-height:1.3;margin:8px 0 22px}
+.end .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.end .row div{background:#f4f6f8;border-radius:16px;padding:16px 18px;font-size:18px;line-height:1.45}
+.end .row b{display:block;font-size:25px;margin-bottom:4px}
+.end .s{font-size:18px;color:var(--ink2);margin-top:20px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="ttl">相談から申請・審査まで、<br>チャットひとつで。</div>
+  <div class="cur"><span class="no" id="stepNo">STEP 1</span><div style="min-width:0"><div class="nm" id="stepName">必要な手続を判定</div><span class="tag real" id="stepTag">実際の動作:Gemini Decisions API</span></div>
+    <div class="dotsbar" id="dotsbar"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="clock"><span>経過時間</span><b id="clock">0:00</b></div>
+</div>
+<div class="stage">
+  <section>
+    <div class="phone"><div class="screen" id="ph">
+      <div class="notch"></div>
+      <div class="statusbar"><span>9:41</span><span>●●●</span></div>
+      <div class="appbar"><div class="logo">手</div><div><div class="name">くらしの手続案内</div><div class="desc">相談から申請まで、AI がお手伝いします</div></div></div>
+      <div class="chat" id="chat"><div class="msg"><div class="av">AI</div><div class="bubble">こんにちは。どんなことでお困りですか?</div></div></div>
+      <div class="inputbar"><div class="field" id="field"></div><div class="send">↑</div></div>
+      <div class="dim" id="dim"></div>
+      <div class="sheet" id="sheet"></div>
+    </div></div>
+  </section>
+  <section class="back">
+    <h2>裏側で動いている判定</h2>
+    <p class="sub" id="backsub">ディシジョンモデルは、文章を書かずに「はい/いいえ」の確率だけを返します。</p>
+    <div class="qs" id="qs"></div>
+  </section>
+</div>
+<div class="note">※ STEP1(必要な手続の判定)は Gemini Decisions API の実際の動作。<b>STEP2 以降は将来像のイメージ</b>で、<br>マイナポータルなど実在のシステムとは接続していません。個人情報はすべて架空です。</div>
+<div class="end" id="end"><div class="panel">
+  <div class="k">コンセプト</div>
+  <div class="t">相談するだけで、<br>必要な手続が「終わっている」行政へ。</div>
+  <div class="row">
+    <div><b>何が必要か</b>相談文から、必要な手続を判定</div>
+    <div><b>何を出すか</b>埋まらない項目と書類だけをチャットで確認</div>
+    <div><b>通るか</b>要件ごとの「はい/いいえ」で審査し、すぐ通知</div>
+  </div>
+  <div class="s" id="endsub">STEP1 は実際の動作、STEP2 以降はイメージです。</div>
+</div></div>
+<div class="end" id="end2"><div class="panel">
+  <div class="k">実現に必要なこと</div>
+  <div class="t">カギは、AI よりも<br>「データの構造化」。</div>
+  <div class="row">
+    <div><b>申請項目</b>どの項目が、どの公的データで埋まるか</div>
+    <div><b>必要書類の条件</b>「どんなときに何が必要か」を、文章でなく条件で</div>
+    <div><b>審査の要件</b>「はい/いいえ」で判定できる粒度に</div>
+  </div>
+  <div class="s">検証でも、精度を左右したのはモデルより「手続の説明の整い方」だった。<br><b style="color:var(--ink)">行政手続のデータを、どこまで機械判読できる形にできるか。</b><br>そこから始めたい。</div>
+  <div class="s" style="margin-top:10px;font-size:14px">※ 動画の STEP1 は Gemini Decisions API の実際の動作、STEP2 以降は将来像のイメージです。登場する個人情報はすべて架空です。</div>
+</div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const QUERY = "子どもが生まれました。夫婦とも国民健康保険に入っています。";
+let t0 = null;
+setInterval(() => { if (t0) { const s = Math.floor((performance.now() - t0) / 1000); $("clock").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; } }, 200);
+
+const STEPS = [["必要な手続を判定", "real", "実際の動作:Gemini Decisions API"], ["マイナポータル連携・本人確認", "mock", "イメージ"],
+  ["必要な項目・書類をチャットで確認", "mock", "イメージ:ディシジョンモデル"], ["申請書を自動で作成", "mock", "イメージ"],
+  ["同意して一括送信", "mock", "イメージ"], ["審査・結果の通知", "mock", "イメージ:ディシジョンモデル"]];
+function step(n){
+  [...$("dotsbar").children].forEach((d, i) => { d.className = i + 1 < n ? "done" : i + 1 === n ? "on" : ""; });
+  if (n > STEPS.length) return;
+  const [nm, kind, tag] = STEPS[n - 1];
+  $("stepNo").textContent = `STEP ${n}`; $("stepName").textContent = nm;
+  $("stepTag").className = "tag " + kind; $("stepTag").textContent = tag;
+}
+function push(html, me){
+  const d = document.createElement("div");
+  d.className = "msg" + (me ? " me" : "");
+  d.innerHTML = me ? `<div class="bubble">${html}</div>` : `<div class="av">AI</div><div class="bubble">${html}</div>`;
+  $("chat").appendChild(d);
+  $("chat").scrollTop = $("chat").scrollHeight;
+  return d;
+}
+async function ai(html, wait = 900){
+  const w = push(`<span class="typing"><span class="dots"><span></span><span></span><span></span></span></span>`);
+  await sleep(wait); w.remove(); return push(html);
+}
+async function me(text){
+  for (let i = 1; i <= text.length; i++) { $("field").textContent = text.slice(0, i); await sleep(55); }
+  await sleep(250); $("field").textContent = ""; push(esc(text), true); await sleep(300);
+}
+function q(id, text, p, mock, why){
+  const d = document.createElement("div");
+  d.className = "q" + (mock ? " mock" : "");
+  d.innerHTML = `<div class="t"><code>${esc(id)}</code><span>${esc(text)}</span></div>
+    <div class="bar">P(はい)<div><i style="width:0"></i></div><b>${p.toFixed(2)}</b></div>${why ? `<div class="why">${esc(why)}</div>` : ""}`;
+  $("qs").prepend(d);
+  requestAnimationFrame(() => requestAnimationFrame(() => d.querySelector("i").style.width = (p * 100) + "%"));
+  while ($("qs").children.length > 7) $("qs").lastChild.remove();
+}
+function src(field, from, kind){
+  const d = document.createElement("div");
+  d.className = "q mock";
+  d.innerHTML = `<div class="t"><span>${esc(field)}</span></div><div class="src">← ${esc(from)}</div>`;
+  while ($("qs").children.length > 8) $("qs").lastChild.remove();
+  $("qs").prepend(d);
+}
+function back(sub){ $("backsub").innerHTML = sub; $("qs").innerHTML = ""; }
+async function sheet(html, ms){ $("sheet").innerHTML = html; $("sheet").classList.add("show"); $("dim").classList.add("show"); await sleep(ms); }
+async function sheetClose(){ $("sheet").classList.remove("show"); $("dim").classList.remove("show"); await sleep(450); }
+async function press(el){ el.classList.add("pressed"); await sleep(250); el.classList.remove("pressed"); await sleep(200); }
+
+// 手続ごとのイメージ(STEP3〜6)。タイトルの語で対応させる
+const MOCK = [
+  {key: "出生届", items: 12, doc: "出生証明書(撮影済み)", check: [["出生の日から14日以内の届出か", .99], ["出生証明書の記載と入力内容が一致するか", .98]], res: "受理しました(住民票に記載)"},
+  {key: "医療証", items: 6, doc: "なし(健康保険の加入をマイナポータルで確認)", check: [["子が区内に住民登録されているか", .99], ["子が健康保険に加入しているか", .99]], res: "交付決定(デジタル医療証を発行)"},
+  {key: "児童手当", items: 9, doc: "なし(課税情報をマイナポータルで確認)", check: [["請求者が子を養育しているか", .99], ["請求者が区内に住所があるか", .99]], res: "認定(翌月分から支給)"},
+  {key: "資格取得", items: 5, doc: "なし(マイナンバーカードで本人確認済み)", check: [["世帯が国民健康保険に加入しているか", .99], ["出生による加入か", .99]], res: "加入の手続が完了"},
+  {key: "一時金", items: 8, doc: "なし(医療機関の直接支払制度を利用していない場合)", check: [["国民健康保険の被保険者の出産か", .99], ["妊娠85日以上の出産か", .98]], res: "支給決定(公金受取口座へ振込)"},
+];
+const mockOf = t => MOCK.find(m => t.includes(m.key)) || {items: 6, doc: "なし", check: [["申請の要件を満たすか", .97]], res: "受付しました"};
+const short = t => t.replace(/のための|の受給資格|の支給申請|の交付/g, m => m === "の交付" ? "" : m === "のための" ? "の" : "").slice(0, 18);
+
+async function run(){
+  $("start")?.remove();
+  t0 = performance.now();
+  // STEP1 必要な手続の判定(実際の動作)
+  step(1);
+  back("STEP1 は実際の動作です。候補の手続ごとに「この相談者は、この手続を行う必要があるか」を Gemini Decisions API に問い、0.5 以上を出します。");
+  await me(QUERY);
+  const w = push(`<span class="typing"><span class="dots"><span></span><span></span><span></span></span> 必要な手続を確認しています</span>`);
+  const cand = await (await fetch("/api/retrieve", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({query: QUERY})})).json();
+  const res = await fetch("/api/run", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({engine: "gemini", query: QUERY, candidates: cand.candidates})});
+  let result = null;
+  for (const line of (await res.text()).split("\n")) { if (!line) continue; const ev = JSON.parse(line); if (ev.type === "result") result = ev; if (ev.type === "error") throw new Error(ev.message); }
+  w.remove();
+  const procs = result.selected;
+  for (const c of [...result.near].reverse()) q(c.id, c.title, c.p, false);
+  for (const c of [...procs].reverse()) q(c.id, c.title, c.p, false);
+  await ai(`必要と思われる手続は <b>${procs.length} 件</b>です(${result.total_sec.toFixed(1)} 秒で判定)。
+    <ul class="list">${procs.map(c => `<li><span class="ck">✓</span><span>${esc(c.title)}<small>${esc(c.dept)}</small></span></li>`).join("")}</ul>
+    これらをまとめて申請できます。マイナポータルと連携して、申請書を作成しますか?<span class="btn" id="b1">連携して申請書を作る</span>`, 300);
+  await sleep(2600); await press($("b1"));
+
+  // STEP2 マイナポータル連携・本人確認(イメージ)
+  step(2);
+  back("<b>ここから先はイメージ</b>です。マイナポータルから取得した情報で、申請書の大部分を埋めます。");
+  await sheet(`<h3>マイナポータル連携(イメージ)</h3><p>次の情報を取得して、申請書の作成に使います。</p>
+    <dl class="kv"><dt>基本情報</dt><dd>氏名・住所・生年月日</dd><dt>世帯</dt><dd>世帯員の情報</dd><dt>健康保険</dt><dd>加入している保険</dd><dt>税</dt><dd>課税・所得の情報</dd><dt>口座</dt><dd>公金受取口座</dd></dl>
+    <span class="btn" id="b2">同意してカードで本人確認</span>`, 2600);
+  await press($("b2"));
+  await sheet(`<h3>本人確認(イメージ)</h3><div class="nfc"><div class="card"></div><p>カードをスマートフォンにかざしてください</p></div>`, 2200);
+  await sheet(`<h3>本人確認(イメージ)</h3><div class="nfc"><div class="ok">✓</div><p>本人確認ができました</p></div>`, 1200);
+  await sheetClose();
+  await ai(`マイナポータルから次の情報を取得しました(架空の情報です)。
+    <dl class="kv"><dt>申請者</dt><dd>見本 花子</dd><dt>住所</dt><dd>東京都練馬区(架空)</dd><dt>世帯</dt><dd>夫:見本 太郎</dd><dt>健康保険</dt><dd>国民健康保険</dd><dt>公金受取口座</dt><dd>登録済み(****1234)</dd></dl>`, 900);
+  await sleep(2200);
+
+  // STEP3 必要な項目・書類の確認(イメージ)
+  step(3);
+  back("<b>イメージ</b>:手続ごとに「この書類は必要か」「この項目はマイナポータルの情報で埋まるか」を問い、足りないものだけを聞きます。");
+  q("doc_birth_cert", "出生届:出生証明書の添付が必要か", .99, true);
+  q("doc_income", "児童手当:所得の証明書類の提出が必要か", .03, true, "課税情報をマイナポータルで確認できるため不要");
+  q("doc_id", "国保の加入:本人確認書類の提出が必要か", .02, true, "マイナンバーカードで確認済みのため不要");
+  q("field_child_name", "子の氏名はマイナポータルの情報で埋まるか", .01, true, "まだ住民登録前のため、聞く必要がある");
+  await ai(`ほとんどの項目は入力済みです。足りないのは <b>2 点</b>だけです。<br>① お子さんのお名前を教えてください。`, 1000);
+  await me("見本 そら です");
+  q("field_birth_time", "出生の日時は出生証明書から読み取れるか", .98, true);
+  await ai(`ありがとうございます。<br>② 病院で受け取った<b>出生証明書</b>を撮影してください。<div class="photo">出生証明書(撮影のイメージ)</div>`, 900);
+  await sleep(1600);
+  await ai(`読み取りました。出生の日時・場所・体重を申請書に反映しました。`, 900);
+  await sleep(1200);
+
+  // STEP4 申請書の作成(イメージ)
+  step(4);
+  back("<b>イメージ</b>:申請項目ごとに、どのデータで埋めるかを決めて申請書を作ります。<b>この対応表が機械判読できる形で整っていること</b>が前提です。");
+  for (const [f, from] of [["申請者の氏名・住所", "マイナポータル(基本情報)"], ["世帯・続柄", "マイナポータル(世帯情報)"],
+      ["加入している健康保険", "マイナポータル(健康保険)"], ["所得の確認", "マイナポータル(税の情報)"], ["振込先の口座", "公金受取口座"],
+      ["子の氏名", "チャットの回答"], ["出生の日時・場所・体重", "出生証明書の読み取り"]]) { src(f, from); await sleep(220); }
+  await ai(`<b>${procs.length} 件の申請書</b>を作成しました。
+    <ul class="list">${procs.map(c => { const m = mockOf(c.title); return `<li><span class="ck">✓</span><span>${esc(short(c.title))}<small>入力 ${m.items} 項目・添付:${esc(m.doc)}</small></span></li>`; }).join("")}</ul>
+    内容を確認して、問題なければ同意して送信してください。<span class="btn" id="b3">同意して ${procs.length} 件をまとめて送信</span>`, 1200);
+  await sleep(3800); await press($("b3"));
+
+  // STEP5 送信(イメージ)
+  step(5);
+  const sent = await ai(`送信しています…<ul class="list" id="sendlist">${procs.map((c, i) => `<li><span>${esc(short(c.title))}</span><span class="st" id="s${i}">送信中</span></li>`).join("")}</ul>`, 400);
+  for (let i = 0; i < procs.length; i++) { await sleep(380); $("s" + i).textContent = `受付 No.${String(4521 + i * 7).padStart(6, "0")}`; $("s" + i).style.color = "var(--ink2)"; }
+  await sleep(900);
+
+  // STEP6 審査(イメージ)
+  step(6);
+  back("<b>イメージ</b>:申請ごとに要件を「はい/いいえ」で問い、すべて満たせば即時に決定、迷うものだけ職員が確認します。");
+  const rv = await ai(`審査しています…<ul class="list">${procs.map((c, i) => `<li><span>${esc(short(c.title))}</span><span class="st" id="r${i}">審査中</span></li>`).join("")}</ul>`, 400);
+  for (let i = 0; i < procs.length; i++) {
+    const m = mockOf(procs[i].title);
+    for (const [t, p] of m.check) { q("req_" + (i + 1), `${short(procs[i].title)}:${t}`, p, true); await sleep(260); }
+    $("r" + i).textContent = "✓ " + m.res.replace(/(.*)$/, ""); $("r" + i).style.color = "var(--good)";
+    await sleep(250);
+  }
+  await ai(`<b>すべての手続が完了しました。</b>
+    <ul class="list">${procs.map(c => `<li><span class="ck">✓</span><span>${esc(short(c.title))}<small>${esc(mockOf(c.title).res)}</small></span></li>`).join("")}</ul>
+    結果はこのアプリと、マイナポータルのお知らせにも届きます。窓口に行く必要はありません。`, 900);
+  step(7);
+  $("endsub").textContent = `STEP1(必要な手続の判定、${result.total_sec.toFixed(1)} 秒)は Gemini Decisions API の実際の動作。STEP2 以降はイメージで、実在のシステムとは接続していません。`;
+  await sleep(5000);
+  $("end").classList.add("show");
+  await sleep(6000);
+  $("end2").classList.add("show");
+  await sleep(800);
+  $("end").classList.remove("show");
+  window.__end = true;
+}
+
+if (location.hash.includes("auto")) setTimeout(run, 2500);
+else {
+  const b = document.createElement("button");
+  b.id = "start"; b.textContent = "はじめる";
+  b.style.cssText = "position:fixed;top:24px;right:24px;font:inherit;font-weight:700;background:#1b1f24;color:#fff;border:0;border-radius:10px;padding:10px 22px;cursor:pointer;z-index:20";
+  b.onclick = run; document.body.appendChild(b);
+}
+</script>
+</body>
+</html>

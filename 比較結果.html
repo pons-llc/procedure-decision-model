@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>練馬区 手続選択の検証:Gemini Decisions API とローカルLLMの比較</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0:#f6f6f4; --surface-1:#ffffff; --border:#e2e2de; --grid:#ececea;
+  --text-primary:#191919; --text-secondary:#666666;
+  --series-1:#257de0; --series-2:#f47230;
+  --good:#0aac23; --good-ink:#006c10; --critical:#dc3c3d; --critical-ink:#b42a2b; --neutral:#8a8a8a;
+  --accent-bg:#eef5fd;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0:#111111; --surface-1:#191919; --border:#333333; --grid:#2a2a2a;
+    --text-primary:#efefef; --text-secondary:#9c9c9c;
+    --series-1:#338ced; --series-2:#e76624;
+    --good-ink:#3ccf55; --critical-ink:#f07a7b; --accent-bg:#16263a;
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--surface-0); color:var(--text-primary);
+  font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",system-ui,sans-serif;
+  line-height:1.75; font-size:15px; }
+main { max-width:980px; margin:0 auto; padding:40px 24px 80px; }
+h1 { font-size:26px; line-height:1.4; margin:0 0 6px; }
+h2 { font-size:20px; margin:48px 0 12px; padding-top:8px; border-top:1px solid var(--border); }
+h3 { font-size:16px; margin:28px 0 8px; }
+p, li { max-width:72ch; }
+.meta { color:var(--text-secondary); font-size:13px; margin:0 0 24px; }
+.card { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:20px 22px; margin:16px 0; }
+.conclusion { background:var(--accent-bg); border-color:transparent; }
+.conclusion ol { margin:0; padding-left:1.3em; }
+.conclusion li { margin:6px 0; }
+.kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:16px 0; }
+.kpi { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+.kpi .v { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+.kpi .l { color:var(--text-secondary); font-size:13px; }
+.tbl { width:100%; border-collapse:collapse; font-size:14px; margin:8px 0; }
+.tbl th, .tbl td { padding:7px 10px; border-bottom:1px solid var(--grid); text-align:left; vertical-align:top; }
+.tbl th { color:var(--text-secondary); font-weight:600; font-size:12.5px; }
+.tbl .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tbl tr.emph td { font-weight:700; }
+.muted { color:var(--text-secondary); }
+.na { color:var(--text-secondary); text-align:right; font-size:12.5px; }
+.scroll { overflow-x:auto; }
+/* 棒グラフ(単一系列) */
+.bars, .dots { margin:8px 0 4px; }
+.bar-row, .dot-row { display:grid; grid-template-columns:200px 1fr; align-items:center; gap:12px; margin:6px 0; }
+.bar-label { font-size:13.5px; text-align:right; }
+.emph .bar-label { font-weight:700; }
+.bar-track { position:relative; height:24px; display:flex; align-items:center; outline:none; }
+.bar { flex:none; height:16px; background:var(--series-1); border-radius:0 4px 4px 0; }
+.bar-val { margin-left:8px; font-size:13px; font-variant-numeric:tabular-nums; }
+.tip { display:none; position:absolute; left:0; bottom:calc(100% + 6px); z-index:5; white-space:nowrap;
+  background:var(--text-primary); color:var(--surface-1); font-size:12.5px; padding:4px 8px; border-radius:6px; pointer-events:none; }
+.bar-track:hover .tip, .bar-track:focus .tip, .pt:hover .tip, .pt:focus .tip { display:block; }
+.bar-track:hover .bar { filter:brightness(1.12); }
+/* 点グラフ(2系列) */
+.legend { display:flex; gap:18px; font-size:13px; color:var(--text-secondary); margin:0 0 6px 212px; }
+.lg { display:inline-flex; align-items:center; gap:6px; }
+.dot-track { position:relative; height:26px; border-left:1px solid var(--grid); border-right:1px solid var(--grid);
+  background:linear-gradient(90deg, transparent calc(50% - .5px), var(--grid) calc(50% - .5px), var(--grid) calc(50% + .5px), transparent calc(50% + .5px)); }
+.pt { position:absolute; top:50%; transform:translate(-50%,-50%); width:22px; height:22px; display:flex; align-items:center; justify-content:center; outline:none; }
+.pt .tip { left:50%; transform:translateX(-50%); }
+.dot { display:inline-block; width:12px; height:12px; border-radius:50%; box-shadow:0 0 0 2px var(--surface-1); }
+.dot.s1 { background:var(--series-1); }
+.dot.s2 { background:var(--series-2); }
+.dot.dia { border-radius:2px; transform:rotate(45deg); width:11px; height:11px; }
+.dot-note { position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:12px; color:var(--text-secondary); }
+.ticks { height:18px; border:none; background:none; }
+.ticks span { position:absolute; transform:translateX(-50%); font-size:11.5px; color:var(--text-secondary); }
+/* 判定バッジ(色だけに頼らず記号+文字) */
+.badge { display:inline-block; font-size:11.5px; padding:0 6px; border-radius:4px; margin-left:6px; border:1px solid; font-weight:600; }
+.badge.good { color:var(--good-ink); border-color:var(--good); }
+.badge.ok { color:var(--text-secondary); border-color:var(--neutral); }
+.badge.bad { color:var(--critical-ink); border-color:var(--critical); }
+.badge.miss { color:var(--critical-ink); border-color:var(--critical); border-style:dashed; }
+details { background:var(--surface-1); border:1px solid var(--border); border-radius:10px; margin:10px 0; padding:4px 16px; }
+summary { cursor:pointer; font-weight:600; padding:8px 0; }
+.note { font-size:13px; color:var(--text-secondary); }
+@media (max-width:640px) {
+  .bar-row, .dot-row { grid-template-columns:110px 1fr; }
+  .legend { margin-left:0; }
+}
+@media print { details { break-inside:avoid; } details:not([open]) > *:not(summary) { display:block; } }
+</style>
+</head>
+<body>
+<main>
+<h1>練馬区 手続選択の検証<br>Gemini Decisions API とローカルLLMの比較</h1>
+<p class="meta">実施日 2026-12-07 ・ データ:練馬区 手続情報一覧(367 件、2023 年 9 月 30 日時点のオープンデータ、CC BY 4.0)</p>
+
+<div class="card conclusion">
+<h3 style="margin-top:0">結論</h3>
+<ol>
+<li><b>Gemini Decisions API は手続の案内に使える水準だった。</b>相談に合う手続を1つ選ぶ方式で、36 問中 36 問が正解。1件あたり約 0.6 秒、費用は 36 問で約 0.6 円だった。</li>
+<li><b>確信度で職員に回す相談を選べるのは Gemini だけだった。</b>Gemini は迷うべき相談で確信度が下がった。ローカルLLM(gemma4:12b)は、間違えた相談でも確信度が平均 0.97 だった。</li>
+<li><b>ライフイベントで必要な手続を全部出す方式も、工夫すれば Gemini で実用水準になった。</b>最初は検索で候補を絞る段階で漏れが出ていた(必須手続の再現率 76%)。ライフイベントのタグで候補を足し、手続の説明を区の詳細ページから補ったところ、Gemini は必須手続を 100% 出せた(適合率 84%)。</li>
+<li><b>ローカルLLMはこのマシンでは遅く、工夫しても1問 30〜40 秒かかる。</b>候補をまとめて1回で判定させても、速さは約 1.3 倍にとどまった(入力の読み込みが遅いため)。精度は、まとめたほうが誤検出が少なかった。</li>
+<li><b>ローカルの判定特化モデル(Nimble 9B)は日本語でも動いたが、このマシンでは1問約 27 秒で、Gemini の速さには届かなかった。</b>確率の付け方は gemma より Gemini に近い。</li>
+</ol>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v">100%</div><div class="l">Gemini の正解率(1つ選ぶ・36 問)</div></div>
+<div class="kpi"><div class="v">0.6秒</div><div class="l">Gemini の応答時間(中央値/件)</div></div>
+<div class="kpi"><div class="v">100%</div><div class="l">Gemini の必須手続の再現率(複数の手続を出す・5 問、タグ+説明あり)<br>適合率 84%</div></div>
+<div class="kpi"><div class="v">約0.6円</div><div class="l">Gemini の費用(36 問・有料枠の単価で換算)</div></div>
+</div>
+
+<h2>検証の方法</h2>
+<ul>
+<li>住民の相談文を入力し、該当する手続を出させた。相談文は検証用に作った架空のもので、個人情報は含まない。</li>
+<li>手続は 361 種類ある。Gemini と Clef の <code>choice</code> は選択肢が最大 255 件なので、2段階にした。<br>
+① 埋め込み検索(ローカルの embeddinggemma)で候補を絞る → ② 絞った候補からモデルに判断させる。</li>
+<li>ローカルLLM(Ollama)は確率を直接返さないため、回答の最初のトークンの確率(logprobs)から、Gemini と同じ形の確率を作った。</li>
+<li>検索だけの精度:正解が上位 1 件に入る割合 82%、上位 10 件では 100%。</li>
+</ul>
+
+<h2>検証1:相談に合う手続を1つ選ぶ(36 問)</h2>
+<p>検索候補 20 件+「該当なし」から1つ選ばせた。36 問のうち 3 問は、正解が「該当なし」(粗大ごみ・パスポート・犬の登録)。</p>
+
+<div class="card">
+<h3 style="margin-top:0">正解率</h3>
+<div class="bars" role="img" aria-label="1つを選ぶ方式の正解率">
+<div class="bar-row emph"><div class="bar-label">Gemini(gemini-decision-1)</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 1.0000)"></div><span class="bar-val">100%</span><span class="tip">Gemini(gemini-decision-1): 正解 36/36 問</span></div></div>
+<div class="bar-row"><div class="bar-label">gemma4:12b-it-qat</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.9444)"></div><span class="bar-val">94%</span><span class="tip">gemma4:12b-it-qat: 正解 34/36 問</span></div></div>
+<div class="bar-row"><div class="bar-label">gemma4:e4b</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.8889)"></div><span class="bar-val">89%</span><span class="tip">gemma4:e4b: 正解 32/36 問</span></div></div>
+<div class="bar-row"><div class="bar-label">qwen3.5:9b</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.7778)"></div><span class="bar-val">78%</span><span class="tip">qwen3.5:9b: 正解 28/36 問</span></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">確信度:正解したときと間違えたとき</h3>
+<p class="note">右に寄るほど「自信がある」。間違えたときの確信度が低いほど、職員への振り分けに使える。</p>
+<div class="dots" role="img" aria-label="正解時と誤答時の平均確信度">
+<div class="legend"><span class="lg"><i class="dot s1"></i>正解時の平均確信度</span><span class="lg"><i class="dot s2 dia"></i>誤答時の平均確信度</span></div>
+<div class="dot-row emph"><div class="bar-label">Gemini(gemini-decision-1)</div><div class="dot-track"><span class="pt" tabindex="0" style="left:88.8%"><i class="dot s1"></i><span class="tip">Gemini(gemini-decision-1) 正解時: 0.89(該当 36 件)</span></span><span class="dot-note">誤答なし</span></div></div>
+<div class="dot-row"><div class="bar-label">gemma4:12b-it-qat</div><div class="dot-track"><span class="pt" tabindex="0" style="left:95.7%"><i class="dot s1"></i><span class="tip">gemma4:12b-it-qat 正解時: 0.96(該当 34 件)</span></span><span class="pt" tabindex="0" style="left:97.2%"><i class="dot s2 dia"></i><span class="tip">gemma4:12b-it-qat 誤答時: 0.97(該当 2 件)</span></span></div></div>
+<div class="dot-row"><div class="bar-label">gemma4:e4b</div><div class="dot-track"><span class="pt" tabindex="0" style="left:94.3%"><i class="dot s1"></i><span class="tip">gemma4:e4b 正解時: 0.94(該当 32 件)</span></span><span class="pt" tabindex="0" style="left:87.6%"><i class="dot s2 dia"></i><span class="tip">gemma4:e4b 誤答時: 0.88(該当 4 件)</span></span></div></div>
+<div class="dot-row"><div class="bar-label">qwen3.5:9b</div><div class="dot-track"><span class="pt" tabindex="0" style="left:80.1%"><i class="dot s1"></i><span class="tip">qwen3.5:9b 正解時: 0.80(該当 28 件)</span></span><span class="pt" tabindex="0" style="left:68.4%"><i class="dot s2 dia"></i><span class="tip">qwen3.5:9b 誤答時: 0.68(該当 8 件)</span></span></div></div>
+<div class="dot-row axis"><div class="bar-label"></div><div class="dot-track ticks"><span style="left:0%">0</span><span style="left:25%">0.25</span><span style="left:50%">0.5</span><span style="left:75%">0.75</span><span style="left:100%">1</span></div></div>
+</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:0">応答時間(1件あたりの中央値)</h3>
+<div class="bars" role="img" aria-label="1件あたりの応答時間(中央値)">
+<div class="bar-row emph"><div class="bar-label">Gemini(gemini-decision-1)</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.0663)"></div><span class="bar-val">0.6秒</span><span class="tip">Gemini(gemini-decision-1): 中央値 0.57 秒/件</span></div></div>
+<div class="bar-row"><div class="bar-label">gemma4:12b-it-qat</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.9091)"></div><span class="bar-val">7.8秒</span><span class="tip">gemma4:12b-it-qat: 中央値 7.81 秒/件</span></div></div>
+<div class="bar-row"><div class="bar-label">gemma4:e4b</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.3120)"></div><span class="bar-val">2.7秒</span><span class="tip">gemma4:e4b: 中央値 2.68 秒/件</span></div></div>
+<div class="bar-row"><div class="bar-label">qwen3.5:9b</div><div class="bar-track" tabindex="0"><div class="bar" style="width:calc((100% - 64px) * 0.5157)"></div><span class="bar-val">4.4秒</span><span class="tip">qwen3.5:9b: 中央値 4.43 秒/件</span></div></div>
+</div>
+<p class="note">ローカルは Mac mini(メモリ 16GB)。初回のモデル読み込みは除いた。</p>
+</div>
+
+<div class="card scroll">
+<h3 style="margin-top:0">数値の一覧</h3>
+<table class="tbl"><thead><tr><th>モデル</th><th class="num">正解率</th><th class="num">上位3件に正解</th><th class="num">該当なしの判定</th>
+<th class="num">確信度(正解時)</th><th class="num">確信度(誤答時)</th><th class="num">確信度0.9以上の割合 / その正解率</th><th class="num">応答時間</th></tr></thead>
+<tbody><tr class="emph"><td>Gemini(gemini-decision-1)</td><td class="num">100%</td><td class="num">100%</td><td class="num">3/3</td><td class="num">0.89</td><td class="num">—</td><td class="num">67% / 100%</td><td class="num">0.6秒</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td class="num">94%</td><td class="num">100%</td><td class="num">3/3</td><td class="num">0.96</td><td class="num">0.97</td><td class="num">89% / 94%</td><td class="num">7.8秒</td></tr><tr class=""><td>gemma4:e4b</td><td class="num">89%</td><td class="num">97%</td><td class="num">2/3</td><td class="num">0.94</td><td class="num">0.88</td><td class="num">81% / 93%</td><td class="num">2.7秒</td></tr><tr class=""><td>qwen3.5:9b</td><td class="num">78%</td><td class="num">97%</td><td class="num">3/3</td><td class="num">0.80</td><td class="num">0.68</td><td class="num">33% / 100%</td><td class="num">4.4秒</td></tr></tbody></table>
+</div>
+
+<h3>Gemini の確信度が低かった相談</h3>
+<p>いずれも正解の候補が複数ある相談で、選んだ手続自体は正しかった。</p>
+<ul><li>「失業して家賃が払えなくなりそう」→ 生活困窮者住居確保給付金支給申請等(確信度 0.33)</li><li>「小学1年生の子どもを放課後に預かってほしい」→ 練馬区立ねりっこ学童クラブの入会申請(確信度 0.42)</li><li>「台風で屋根が壊れた。保険の請求に使う被害の証明がほしい」→ り災証明書交付申請(確信度 0.57)</li><li>「離婚してひとりで子どもを育てることになった。手当を受けたい」→ 児童扶養手当の受給資格認定(確信度 0.59)</li></ul>
+<h3>gemma4:12b が間違えた相談</h3>
+<p>確信度が高いまま間違えている。確信度で「自動で案内するか、職員に回すか」を分ける運用はできない。</p>
+<ul><li>「不動産の契約で印鑑証明が必要になった」→ 印鑑の登録および印鑑登録証の交付(確信度 0.99)</li><li>「入院して医療費がすごく高額になった。国保に入っています」→ 高額療養費支給申請(確信度 0.96)</li></ul>
+
+<h2>検証2:ライフイベントで必要な手続を全部出す(5 問)</h2>
+<p>出産・死亡・転入・離婚・介護の5つの相談について、検索候補 30 件それぞれに「この手続は必要か」を問い(<code>noul</code>)、確率 0.5 以上をすべて出した。</p>
+
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>モデル</th><th class="num">必須手続の再現率</th><th class="num">出力の適合率</th><th class="num">出力件数(平均)</th>
+<th class="num">誤検出の件数</th><th class="num">中間の確率(0.1〜0.9)の割合</th><th class="num">応答時間/問</th></tr></thead>
+<tbody>
+<tr class="emph"><td>Gemini</td><td class="num">76%</td><td class="num">85%</td>
+<td class="num">4.0</td><td class="num">3</td><td class="num">47%</td><td class="num">0.7秒</td></tr>
+<tr><td>gemma4:12b-it-qat</td><td class="num">76%</td><td class="num">58%</td>
+<td class="num">6.2</td><td class="num">13</td><td class="num">8%</td><td class="num">32.7秒</td></tr></tbody></table>
+<p class="note">gemma4:12b は候補ごとに1回ずつ、計 30 回呼び出している。Gemini は 30 問を1リクエストで送った。</p>
+</div>
+
+<ul>
+<li><b>再現率は同じだが、漏れの多くは検索の段階で起きていた。</b>出産の相談で児童手当、死亡の相談で死亡届が検索候補に入らず、どちらのモデルにも渡っていない(下の表で「候補外」)。</li>
+<li><b>誤検出は Gemini のほうが大幅に少なかった。</b>離婚の相談で、gemma4:12b は「ひとり親家庭等認定調書」の各種類や各種の変更届まで、多数を「必要」と判定した。</li>
+<li><b>Gemini の確率は中間の値をとるので、しきい値で出す件数を調整できる。</b>ローカルLLMは確率がほぼ 0 か 1 に寄るので、しきい値を変えても出力がほとんど変わらない。</li>
+<li><b>Gemini の判断に気になる点もあった。</b>死亡の相談で国保の資格喪失届が低く、介護の相談で介護予防サービス計画作成依頼届(要支援と認定された後の手続)が高かった。</li>
+</ul>
+
+<h3>相談ごとの詳細</h3>
+<p class="note">表示は、正解の手続と、どちらかのモデルが出した手続。判定:<span class="badge good">✓ 必須</span> 必須を出せた ・ <span class="badge ok">○ 可</span> 出ても可 ・ <span class="badge bad">✕ 誤検出</span> 不要なのに出した ・ <span class="badge miss">− 漏れ</span> 必須なのに出さなかった。バッジなしの数値は、しきい値 0.5 未満で出さなかったもの。</p>
+<details open><summary>子どもが生まれました。夫婦とも国民健康保険に入っています。</summary><table class="tbl"><thead><tr><th>手続</th><th>正解の区分</th><th class="num">Gemini P(yes)</th><th class="num">gemma4:12b P(yes)</th></tr></thead><tbody><tr><td>出産育児一時金の支給申請</td><td class="muted">必須</td><td class="num">0.98 <span class="badge good">✓ 必須</span></td><td class="num">0.99 <span class="badge good">✓ 必須</span></td></tr><tr><td>子どもの医療費助成のための医療証の交付</td><td class="muted">必須</td><td class="num">0.96 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>出生届</td><td class="muted">必須</td><td class="num">0.99 <span class="badge good">✓ 必須</span></td><td class="num">0.72 <span class="badge good">✓ 必須</span></td></tr><tr><td>児童手当の受給資格の認定</td><td class="muted">必須</td><td class="na">候補外</td><td class="na">候補外</td></tr><tr><td>資格取得届</td><td class="muted">不要</td><td class="num">0.96 <span class="badge bad">✕ 誤検出</span></td><td class="num">0.79 <span class="badge bad">✕ 誤検出</span></td></tr></tbody></table></details><details><summary>父が亡くなりました。父は国民健康保険と国民年金に入っていて、年金をもらっていました。</summary><table class="tbl"><thead><tr><th>手続</th><th>正解の区分</th><th class="num">Gemini P(yes)</th><th class="num">gemma4:12b P(yes)</th></tr></thead><tbody><tr><td>未支給年金・未支払給付金請求書</td><td class="muted">必須</td><td class="num">0.95 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>国民健康保険葬祭費の支給申請</td><td class="muted">必須</td><td class="num">0.93 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>資格喪失届</td><td class="muted">必須</td><td class="num">0.18 <span class="badge miss">− 漏れ</span></td><td class="num">0.99 <span class="badge good">✓ 必須</span></td></tr><tr><td>死亡届</td><td class="muted">必須</td><td class="na">候補外</td><td class="na">候補外</td></tr><tr><td>後期高齢者医療被保険者葬祭費等支給申請</td><td class="muted">不要</td><td class="num muted">0.08</td><td class="num">1.00 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>国民年金死亡一時金請求書</td><td class="muted">出ても可</td><td class="num muted">0.05</td><td class="num">0.96 <span class="badge ok">○ 可</span></td></tr><tr><td>年金請求書(国民年金遺族基礎年金)</td><td class="muted">出ても可</td><td class="num muted">0.34</td><td class="num">0.56 <span class="badge ok">○ 可</span></td></tr><tr><td>ひとり親家庭等認定調書（父母死亡およびその他）</td><td class="muted">不要</td><td class="num muted">0.10</td><td class="num">0.61 <span class="badge bad">✕ 誤検出</span></td></tr></tbody></table></details><details><summary>埼玉県から練馬区に引っ越してきました。小学生の子どもが1人いて、国民健康保険に入っています。</summary><table class="tbl"><thead><tr><th>手続</th><th>正解の区分</th><th class="num">Gemini P(yes)</th><th class="num">gemma4:12b P(yes)</th></tr></thead><tbody><tr><td>資格取得届</td><td class="muted">必須</td><td class="num">0.98 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>子どもの医療費助成のための医療証の交付</td><td class="muted">必須</td><td class="num">0.96 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>転入届</td><td class="muted">必須</td><td class="num">0.96 <span class="badge good">✓ 必須</span></td><td class="num">0.83 <span class="badge good">✓ 必須</span></td></tr><tr><td>児童手当の受給資格の認定</td><td class="muted">必須</td><td class="num">0.08 <span class="badge miss">− 漏れ</span></td><td class="num">0.00 <span class="badge miss">− 漏れ</span></td></tr><tr><td>子どもの医療費助成のための医療証の変更届（住所）</td><td class="muted">出ても可</td><td class="num">0.77 <span class="badge ok">○ 可</span></td><td class="num">1.00 <span class="badge ok">○ 可</span></td></tr></tbody></table></details><details><summary>離婚して、子ども2人を私ひとりで育てることになりました。</summary><table class="tbl"><thead><tr><th>手続</th><th>正解の区分</th><th class="num">Gemini P(yes)</th><th class="num">gemma4:12b P(yes)</th></tr></thead><tbody><tr><td>児童扶養手当の受給資格認定</td><td class="muted">必須</td><td class="num">0.93 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>ひとり親家庭等の医療費助成のための医療証の交付</td><td class="muted">必須</td><td class="num">0.86 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>児童育成手当の受給資格の認定</td><td class="muted">必須</td><td class="num">0.90 <span class="badge good">✓ 必須</span></td><td class="num">0.70 <span class="badge good">✓ 必須</span></td></tr><tr><td>離婚届</td><td class="muted">必須</td><td class="num">0.75 <span class="badge good">✓ 必須</span></td><td class="num">0.02 <span class="badge miss">− 漏れ</span></td></tr><tr><td>ひとり親家庭等認定調書（父母死亡およびその他）</td><td class="muted">不要</td><td class="num">0.84 <span class="badge bad">✕ 誤検出</span></td><td class="num">0.96 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等認定調書（離婚）</td><td class="muted">出ても可</td><td class="num">0.65 <span class="badge ok">○ 可</span></td><td class="num">1.00 <span class="badge ok">○ 可</span></td></tr><tr><td>ひとり親家庭等の医療費助成のための医療証の変更届（氏名）</td><td class="muted">不要</td><td class="num muted">0.34</td><td class="num">1.00 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>支払口座振替の変更届</td><td class="muted">不要</td><td class="num muted">0.30</td><td class="num">0.97 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等の医療費助成の対象児童増員届</td><td class="muted">不要</td><td class="num muted">0.30</td><td class="num">0.96 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等認定調書（障害）</td><td class="muted">不要</td><td class="num muted">0.28</td><td class="num">0.96 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等認定調書（保護命令）</td><td class="muted">不要</td><td class="num muted">0.28</td><td class="num">0.94 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等の医療費助成のための医療証の変更届（扶養義務者）</td><td class="muted">不要</td><td class="num muted">0.21</td><td class="num">0.98 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等認定調書（拘禁）</td><td class="muted">不要</td><td class="num muted">0.14</td><td class="num">0.97 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等認定調書（遺棄）</td><td class="muted">不要</td><td class="num muted">0.11</td><td class="num">0.92 <span class="badge bad">✕ 誤検出</span></td></tr><tr><td>ひとり親家庭等認定調書（未婚）</td><td class="muted">不要</td><td class="num muted">0.07</td><td class="num">0.93 <span class="badge bad">✕ 誤検出</span></td></tr></tbody></table></details><details><summary>一人暮らしの母の物忘れがひどくなってきたので、介護保険のサービスを使いたい。</summary><table class="tbl"><thead><tr><th>手続</th><th>正解の区分</th><th class="num">Gemini P(yes)</th><th class="num">gemma4:12b P(yes)</th></tr></thead><tbody><tr><td>要介護認定（新規）申請</td><td class="muted">必須</td><td class="num">0.97 <span class="badge good">✓ 必須</span></td><td class="num">1.00 <span class="badge good">✓ 必須</span></td></tr><tr><td>要支援認定（新規）申請</td><td class="muted">出ても可</td><td class="num">0.71 <span class="badge ok">○ 可</span></td><td class="num">0.98 <span class="badge ok">○ 可</span></td></tr><tr><td>介護予防サービス計画作成依頼届</td><td class="muted">不要</td><td class="num">0.88 <span class="badge bad">✕ 誤検出</span></td><td class="num muted">0.00</td></tr><tr><td>居宅サービス計画（ケアプラン）作成依頼届</td><td class="muted">出ても可</td><td class="num">0.69 <span class="badge ok">○ 可</span></td><td class="num muted">0.00</td></tr></tbody></table></details>
+
+<h2>検証3:ライフイベントのタグで候補を足す(5 問)</h2>
+<p>検証2の漏れ(出産の相談の児童手当、死亡の相談の死亡届)は、検索候補 30 件に入らなかったことが原因だった。そこで、相談のタグ(出産・死亡・子ども・高齢など9種)をまず <code>noul</code> で判定し、そのタグが付いた手続を候補に足した。タグは元アプリ(procedure_ai_search)の <code>tags.json</code> を使った。</p>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>モデル</th><th>候補の作り方</th><th class="num">必須の再現率</th><th class="num">適合率</th><th class="num">出力件数</th><th class="num">誤検出の件数</th><th class="num">候補数</th></tr></thead>
+<tbody><tr class=""><td>Gemini</td><td>検索のみ</td><td class="num">76%</td><td class="num">85%</td><td class="num">4.0</td><td class="num">3</td><td class="num">30</td></tr><tr class=""><td>Gemini</td><td>タグ全部</td><td class="num">88%</td><td class="num">59%</td><td class="num">6.8</td><td class="num">14</td><td class="num">126</td></tr><tr class="emph"><td>Gemini</td><td>ライフイベントのタグだけ</td><td class="num">88%</td><td class="num">87%</td><td class="num">4.6</td><td class="num">3</td><td class="num">33</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>検索のみ</td><td class="num">76%</td><td class="num">58%</td><td class="num">6.2</td><td class="num">13</td><td class="num">30</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>タグ全部</td><td class="num">88%</td><td class="num">28%</td><td class="num">16.4</td><td class="num">59</td><td class="num">141</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>ライフイベントのタグだけ</td><td class="num">88%</td><td class="num">60%</td><td class="num">7.0</td><td class="num">14</td><td class="num">33</td></tr></tbody></table>
+<p class="note">「ライフイベントのタグだけ」は、出産・死亡・引っ越し・結婚・妊娠の5つ。noul の各質問は独立に評価されるため、「タグ全部」の結果から候補の一部を取り出して厳密に計算した。</p>
+</div>
+<ul>
+<li><b>ライフイベントのタグで候補を足すと、誤検出を増やさずに漏れが減った。</b>候補は 30 件から平均 3 件ほど増えるだけで済んだ。</li>
+<li><b>対象者のタグ(子ども 157 件、高齢 80 件など)まで足すと、誤検出が大きく増えた。</b>範囲が広すぎるため。</li>
+<li><b>ローカルLLMは、候補を広げると誤検出がそのまま増える。</b>確率が 1 に寄るため、しきい値で抑えられない。候補数に比例して時間もかかる(タグ全部で 1 問あたり約 3 分)。</li>
+</ul>
+
+<h2>検証4:手続の説明を区の詳細ページで補う</h2>
+<p>手続の説明(用途の欄)は中央値 26 字と短く、「転入したときにも児童手当の申請が必要」のような情報がなかった。そこで、CSV にある各手続の詳細 URL(練馬区公式サイト)を取得し、Claude Haiku でページ本文から4項目(対象者・必要になる場面・主な条件・期限)を要約して、説明に足した。</p>
+<ul>
+<li>取得したページ:201 件中 187 件。残りは 2023 年時点の URL がなくなっていた(404)。説明を補えた手続は 367 件中 318 件。</li>
+<li>要約はページに書かれていることだけから作らせ、書かれていない項目は空欄にした。テストの相談文は要約の担当に見せていない。</li>
+</ul>
+<div class="card">
+<p class="note" style="margin-top:0">例:児童手当の受給資格の認定</p>
+<p><b>補う前:</b>児童手当の受給資格の認定(子育て支援課):出生時の児童手当の申請手続き</p>
+<p style="margin-bottom:0"><b>補った後:</b>児童手当の受給資格の認定(子育て支援課):出生時の児童手当の申請手続き 対象:練馬区に住民登録があり、高校生年代までの児童を養育する主たる生計維持者の父または母等 必要な場面:出生、他区市町村からの転入、公務員の退職、施設の入退所などで新たに該当したとき 条件:主たる生計の維持者(恒常的に所得が高い方) 期限:出生日・転入日の翌日から15日以内に申請すると翌月分から支給</p>
+</div>
+
+<h3>ライフイベントで必要な手続を全部出す(5 問、ライフイベントのタグで候補を足す)</h3>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>モデル</th><th>説明の補足</th><th class="num">必須の再現率</th><th class="num">適合率</th><th class="num">出力件数</th><th class="num">誤検出の件数</th><th class="num">応答時間/問</th></tr></thead>
+<tbody><tr class=""><td>Gemini</td><td>なし</td><td class="num">88%</td><td class="num">87%</td><td class="num">4.6</td><td class="num">3</td><td class="num">—</td></tr><tr class="emph"><td>Gemini</td><td>あり</td><td class="num">100%</td><td class="num">84%</td><td class="num">5.0</td><td class="num">4</td><td class="num">1.1秒</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>なし</td><td class="num">88%</td><td class="num">60%</td><td class="num">7.0</td><td class="num">14</td><td class="num">—</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>あり</td><td class="num">88%</td><td class="num">79%</td><td class="num">5.6</td><td class="num">6</td><td class="num">59.6秒</td></tr></tbody></table>
+</div>
+<h3>説明の補足で確率が大きく変わった必須手続</h3>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>モデル</th><th>相談</th><th>手続</th><th class="num">P(yes) 補う前 → 後</th></tr></thead>
+<tbody><tr><td>Gemini</td><td>父が亡くなりました。父は国民健康保険と国民年金に入ってい…</td><td>資格喪失届</td><td class="num">0.18 → 0.52 ↑</td></tr><tr><td>Gemini</td><td>埼玉県から練馬区に引っ越してきました。小学生の子どもが1…</td><td>児童手当の受給資格の認定</td><td class="num">0.08 → 0.96 ↑</td></tr><tr><td>gemma4:12b-it-qat</td><td>父が亡くなりました。父は国民健康保険と国民年金に入ってい…</td><td>資格喪失届</td><td class="num">0.99 → 0.00 ↓</td></tr><tr><td>gemma4:12b-it-qat</td><td>埼玉県から練馬区に引っ越してきました。小学生の子どもが1…</td><td>資格取得届</td><td class="num">1.00 → 0.52 ↓</td></tr><tr><td>gemma4:12b-it-qat</td><td>埼玉県から練馬区に引っ越してきました。小学生の子どもが1…</td><td>児童手当の受給資格の認定</td><td class="num">0.00 → 0.88 ↑</td></tr></tbody></table>
+</div>
+
+<h3>相談に合う手続を1つ選ぶ(36 問)</h3>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>モデル</th><th>説明の補足</th><th class="num">正解率</th><th class="num">確信度(正解時)</th><th class="num">確信度(誤答時)</th><th class="num">応答時間</th></tr></thead>
+<tbody><tr class=""><td>Gemini</td><td>なし</td><td class="num">100%</td><td class="num">0.89</td><td class="num">—</td><td class="num">0.6秒</td></tr><tr class="emph"><td>Gemini</td><td>あり</td><td class="num">100%</td><td class="num">0.91</td><td class="num">—</td><td class="num">0.6秒</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>なし</td><td class="num">94%</td><td class="num">0.96</td><td class="num">0.97</td><td class="num">7.8秒</td></tr><tr class=""><td>gemma4:12b-it-qat</td><td>あり</td><td class="num">94%</td><td class="num">1.00</td><td class="num">0.88</td><td class="num">18.1秒</td></tr></tbody></table>
+<p class="note">説明を補うと、Gemini の入力トークンは 36 問で 38,381 から 74,512 に増えた(約 1.1 円)。</p>
+</div>
+
+<h2>検証5:ローカルLLMで候補をまとめて1回で判定する(5 問)</h2>
+<p>ローカルLLMは候補の数だけ呼び出すので遅い。そこで、候補を番号付きで1つのプロンプトに並べ、「01:Y」「02:N」…の形で全件に1回で答えさせた。各行の Y/N の位置の確率(logprobs)から P(yes) を作った。モデルは gemma4:12b-it-qat。候補は検証4と同じもの(説明あり、ライフイベントのタグで追加、30〜37 件)。同じ起動中に両方の方式を実行して、判定の段階の時間を比べた。</p>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>判定のしかた</th><th class="num">判定の時間/問</th><th class="num">必須の再現率</th><th class="num">適合率</th><th class="num">出力件数</th><th class="num">誤検出の件数</th><th class="num">中間の確率(0.1〜0.9)の割合</th></tr></thead>
+<tbody><tr><td>1件ずつ(候補の数だけ呼び出す)</td><td class="num">48.9 秒</td><td class="num">88%</td><td class="num">79%</td><td class="num">5.6</td><td class="num">6</td><td class="num">8%</td></tr><tr><td>まとめて1回</td><td class="num">38.3 秒</td><td class="num">88%</td><td class="num">92%</td><td class="num">5.2</td><td class="num">2</td><td class="num">4%</td></tr></tbody></table>
+<p class="note">まとめて1回の内訳(1問の平均):入力 3187 トークンの読み込みに 24.1 秒、出力 164 トークンに 13.3 秒。答えの欠けや番号のずれは 0 件だった。</p>
+</div>
+<ul>
+<li><b>速さは約 1.3 倍にしかならなかった。</b>この Mac mini では入力の読み込みが約 132 トークン/秒で、それだけで 20 秒以上かかる。呼び出し方を工夫しても1問 30〜40 秒が限界で、Gemini(1〜2 秒)には届かない。</li>
+<li><b>精度は、まとめたほうが良かった。</b>必須の再現率は同じで、誤検出が減った。ほかの候補と見比べながら判定できるためと考えられる。ただし 5 問なので、偶然の差である可能性がある。</li>
+<li><b>確率は、まとめたほうがさらに 0 と 1 に偏った。</b>確信度で職員に回す相談を選ぶ用途には、どちらの方式も使いにくい。</li>
+<li>System One の前提である「質問ごとに独立に評価する」ことからは外れる。リストの並び順に判定が影響されていないかは確かめていない。</li>
+</ul>
+<h3>漏れた必須手続</h3>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>判定のしかた</th><th>相談</th><th>手続</th><th class="num">P(yes)</th></tr></thead>
+<tbody><tr><td>1件ずつ</td><td>父が亡くなりました。父は国民健康保険と国民年金に入ってい…</td><td>資格喪失届</td><td class="num">0.00</td></tr><tr><td>1件ずつ</td><td>離婚して、子ども2人を私ひとりで育てることになりました。…</td><td>離婚届</td><td class="num">0.14</td></tr><tr><td>まとめて1回</td><td>埼玉県から練馬区に引っ越してきました。小学生の子どもが1…</td><td>資格取得届</td><td class="num">0.00</td></tr><tr><td>まとめて1回</td><td>離婚して、子ども2人を私ひとりで育てることになりました。…</td><td>離婚届</td><td class="num">0.04</td></tr></tbody></table>
+</div>
+<p class="note">速度比較のデモ(Web アプリ、出産の相談1問)は <code>scripts/start-demo.sh</code> で起動できる(README 参照)。</p>
+
+<h2>検証6:ローカルの判定特化モデル(Nimble)</h2>
+<p>Ollama は 0.35 から、Jev と同じ形の判定 API(<code>/v1/systemone</code>:state と型付きの questions を送ると確率が返る)に対応している。その判定特化モデルのうち、このPC(メモリ 16GB)で動く <code>nimble:9b-q4_K_M</code>(Bespoke Labs、Qwen3.5-9B を調整、5.6GB、Apache 2.0)を使った。共通形式の state と questions をそのまま送れるので、gemma のように Y/N の確率から作り直す必要がない。候補は検証5と同じで、判定の段階の時間を比べた。</p>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th>モデル</th><th>送り方</th><th class="num">判定の時間/問</th><th class="num">必須の再現率</th><th class="num">適合率</th><th class="num">誤検出の件数</th><th class="num">中間の確率(0.1〜0.9)の割合</th></tr></thead>
+<tbody><tr><td>Gemini(gemini-decision-1)</td><td>1リクエストにまとめる</td><td class="num">1.1 秒</td><td class="num">100%</td><td class="num">84%</td><td class="num">4</td><td class="num">48%</td></tr><tr><td>gemma4:12b(Y/N の確率で代用)</td><td>候補ごとに1回</td><td class="num">48.9 秒</td><td class="num">88%</td><td class="num">79%</td><td class="num">6</td><td class="num">8%</td></tr><tr><td>gemma4:12b(Y/N の確率で代用)</td><td>1回のプロンプトに全候補</td><td class="num">38.3 秒</td><td class="num">88%</td><td class="num">92%</td><td class="num">2</td><td class="num">4%</td></tr><tr><td>nimble:9b-q4_K_M(判定特化)</td><td>1リクエストに1問</td><td class="num">47.1 秒</td><td class="num">88%</td><td class="num">73%</td><td class="num">8</td><td class="num">30%</td></tr><tr><td>nimble:9b-q4_K_M(判定特化)</td><td>1リクエストに12問</td><td class="num">27.2 秒</td><td class="num">82%</td><td class="num">84%</td><td class="num">4</td><td class="num">15%</td></tr></tbody></table>
+<p class="note">Gemini の時間は1リクエストの応答時間(中央値)。ローカルは Mac mini(メモリ 16GB)で、モデルの読み込み時間を除く。</p>
+</div>
+<ul>
+<li><b>日本語でも動いた。</b>Nimble は日本語の評価が公表されていないが、出産の相談では必須の4件をすべて 0.99 以上で出した。</li>
+<li><b>速さは gemma より少し良い程度で、Gemini には遠い。</b>12 問ずつ送ると1問約 27 秒。Nimble は質問ごとに「状態+同じリクエストの全質問」を読むため、全候補を1リクエストに入れると上限(8,192 トークン)を超えた。分けて送る必要がある。</li>
+<li><b>確率の付け方は gemma より Gemini に近い。</b>中間の値をとる割合が高く、しきい値で出力の数を調整できる余地がある。1問ずつ送ると誤検出が増え、12 問ずつだと減った(同じリクエスト内の他の候補と見比べるためと考えられる)。</li>
+<li><b>漏れは gemma と似ている。</b>国保の資格喪失届・資格取得届、離婚届は、ここでも漏れた。説明文の書き方の影響が大きいと考えられる。</li>
+<li>ダウンロードの前に、配布元(Ollama 公式ライブラリ、開発元 Bespoke Labs)、形式(GGUF、実行コードなし)、ライセンス(Apache 2.0)、ハッシュ値の照合を確認した。</li>
+</ul>
+
+<h2>費用と速度</h2>
+<div class="card scroll">
+<table class="tbl"><thead><tr><th></th><th>1件あたり</th><th>費用の目安</th><th>データの外部送信</th></tr></thead><tbody>
+<tr><td>Gemini(有料枠 $0.10/100万トークン、1ドル=150円で換算)</td><td>0.6〜0.7秒</td>
+<td>1つ選ぶ:約 0.016 円/件<br>複数の手続(30問):約 0.042 円/件</td>
+<td>あり。無料枠では入力が Google の製品改善に使われる</td></tr>
+<tr><td>gemma4:12b(Mac mini 16GB)</td><td>7.8秒/約 33 秒<br>まとめて1回:判定 約 38 秒</td><td>電気代のみ</td><td>なし</td></tr>
+</tbody></table>
+<p class="note">使ったトークン数:1つ選ぶ方式 36 問で合計 38,381、複数の手続 5 問で合計 14,119。</p>
+</div>
+
+<h2>制約と注意点</h2>
+<ul>
+<li>テストの相談文は 36 問+5 問と少なく、検証者が作ったもの。窓口の実際の相談文ではない。</li>
+<li>正解は検証者が判断した。国保の資格喪失届のように、自治体の運用によって要否が変わる手続も含まれている。</li>
+<li>手続一覧は 2023 年 9 月時点のもので、現在の制度と違う可能性がある。実際に、出産育児一時金は CSV では 42 万円、現在の区のページでは 50 万円だった。</li>
+<li>検証4の説明は、2026-12-07 に取得した区のページを Claude Haiku が要約したもの。ページがなくなっていた手続には説明を補えていない。また、ページが国保と後期高齢者医療で共通の場合など、手続ごとの違いが説明に出ていないものがある。</li>
+<li>Cloudflare Clef は検証の対象外にした。TypeSafe Jev は API キーがないため未検証。</li>
+</ul>
+
+<h2>次の検討事項</h2>
+<ol>
+<li><b>タグを作り直す。</b>使い道ごとに3つの軸(ライフイベント・対象者・手続の種類)に分け、離婚・退職・失業・災害・介護・外国から来た、などのライフイベントを追加する。Gemini で手続ごとに確率付きでタグを付け直す。</li>
+<li><b>テストの相談文を増やす。</b>今の 5 問は、離婚以外は既存のタグで足りる。離婚・災害・退職・外国人などの相談を加える。</li>
+<li><b>ライフイベントごとの「必ず案内する手続」を固定ルールにする。</b>出生届・死亡届のように必ず必要な手続は、モデルの判断ではなくルールで確実に出す。</li>
+<li><b>説明を最新に保つ仕組みを作る。</b>区のページの更新やリンク切れを定期的に確認し、要約を作り直す。</li>
+<li><b>事業者向けの質問を検証する。</b>補助金・建築・開発・道路占用など。今の手続一覧には事業者向けの手続がほとんどないため、まず「該当なし」と言えるかを確かめ、その後に事業者向けの手続データを用意する。</li>
+<li><b>Jev で同じ検証を行う。</b></li>
+<li><b>窓口の相談記録(匿名化したもの)で検証する。</b></li>
+</ol>
+<p class="note">再現方法:<code>eval/</code> 以下のスクリプト(手順は CLAUDE.md)。このレポートは <code>eval/make_report.py</code> で結果ファイルから生成した。</p>
+</main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+# API キー・認証情報(キーはファイルに置かず、環境変数で渡すことを推奨。README 参照)
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# 外部リポジトリのクローン(練馬区データ)。取得元とコミットは README に記録
+data/procedure_ai_search/
+
+# 再生成できるキャッシュ
+eval/cache_doc_embeddings.json
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# 詳細ページの本文と、それを要約した手続の説明(公開しない)。見本は data/descriptions.example.json
+data/descriptions.json
+data/pages/
+data/desc_work/
+
+# デモ動画・録画の出力(公開しない)
+docs/demo/
+*.mp4
+*.webm
+*.mov
+*.mjpeg
+rec*/
+
+# エディタ・OS・個人設定
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

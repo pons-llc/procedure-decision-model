@@ -1,0 +1,17 @@
+{
+ "model": "gemini-decision-1",
+ "noul_none_threshold": 0.5,
+ "modes": {
+  "choice": {
+   "top1": 1.0,
+   "top3": 1.0,
+   "out_of_scope_correct": "3/3",
+   "mean_conf_correct": 0.9122061205804906,
+   "mean_conf_wrong": 0.0,
+   "conf>=0.9_coverage": 0.75,
+   "conf>=0.9_accuracy": 1.0,
+   "median_latency_s": 0.63,
+   "total_input_tokens": 74512
+  }
+ }
+}
